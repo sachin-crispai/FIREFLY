@@ -1,0 +1,662 @@
+{"t": 1796509176.65545, "background": 6}
+{"t": 1796509176.672498, "learn": "pizza", "valence": 1, "frames": 3}
+{"t": 1796509176.678438, "learn": "orange", "valence": -1, "frames": 3}
+{"t": 1796509176.700317, "action": "wkF", "moved": false}
+{"t": 1796509457.477888, "background": 0}
+{"t": 1796509471.192825, "background": 6}
+{"t": 1796509474.332764, "background": 6}
+{"t": 1796509539.590204, "background": 6}
+{"t": 1796509568.030211, "background": 6}
+{"t": 1796509570.297396, "reset": true}
+{"t": 1796509572.6984499, "learn": "pizza", "valence": 1, "frames": 3}
+{"t": 1796509577.591157, "action": "wkF", "moved": false}
+{"t": 1796509579.445699, "background_video": "/Volumes/WORK000_CRISPAI/145-00-FIREFLY/docket/videos/IMG_8540.MOV", "frames": 106}
+{"t": 1796509580.121353, "action": "wkF", "moved": false}
+{"t": 1796509582.706078, "action": "wkF", "moved": false}
+{"t": 1796509585.499189, "action": "wkF", "moved": false}
+{"t": 1796509610.597192, "reset": true, "background": 106}
+{"t": 1796510107.493624, "action": "bkF", "moved": false}
+{"t": 1796510110.005441, "action": "bkF", "moved": false}
+{"t": 1796510112.5100958, "action": "bkF", "moved": false}
+{"t": 1796510115.042312, "action": "bkF", "moved": false}
+{"t": 1796510117.629183, "action": "bkF", "moved": false}
+{"t": 1796510120.1489038, "action": "bkF", "moved": false}
+{"t": 1796510122.669038, "action": "bkF", "moved": false}
+{"t": 1796510134.368897, "action": "bkF", "moved": false}
+{"t": 1796510156.675201, "action": "bkF", "moved": false}
+{"t": 1796510160.5783339, "action": "bkF", "moved": false}
+{"t": 1796510172.5862, "action": "bkF", "moved": false}
+{"t": 1796510177.176699, "action": "bkF", "moved": false}
+{"t": 1796510182.045465, "action": "bkF", "moved": false}
+{"t": 1796510184.845572, "action": "bkF", "moved": false}
+{"t": 1796510190.404305, "action": "bkF", "moved": false}
+{"t": 1796510193.577909, "action": "bkF", "moved": false}
+{"t": 1796510222.032187, "action": "bkF", "moved": false}
+{"t": 1796510257.0400598, "action": "bkF", "moved": false}
+{"t": 1796510259.564097, "action": "bkF", "moved": false}
+{"t": 1796510263.4288902, "action": "bkF", "moved": false}
+{"t": 1796510265.968193, "action": "bkF", "moved": false}
+{"t": 1796510305.271978, "background": 6}
+{"t": 1796510373.067101, "action": "bkF", "moved": false}
+{"t": 1796510375.61203, "action": "bkF", "moved": false}
+{"t": 1796510378.171338, "action": "bkF", "moved": false}
+{"t": 1796510380.751431, "action": "bkF", "moved": false}
+{"t": 1796510465.3926988, "action": "wkF", "moved": false}
+{"t": 1796510471.3323672, "action": "wkF", "moved": false}
+{"t": 1796510474.00036, "action": "bkF", "moved": false}
+{"t": 1796510552.5109482, "action": "wkF", "moved": false}
+{"t": 1796510559.3830159, "action": "bkF", "moved": false}
+{"t": 1796510633.636418, "action": "wkF", "moved": false}
+{"t": 1796510637.443041, "action": "wkF", "moved": false}
+{"t": 1796510646.995591, "action": "bkF", "moved": false}
+{"t": 1796510659.3102982, "action": "wkF", "moved": false}
+{"t": 1796510679.6843882, "action": "wkF", "moved": false}
+{"t": 1796510740.645447, "action": "bkF", "moved": false}
+{"t": 1796510743.225526, "action": "bkF", "moved": false}
+{"t": 1796510756.482883, "action": "wkF", "moved": false}
+{"t": 1796510782.4335942, "action": "wkF", "moved": false}
+{"t": 1796510786.06102, "action": "wkF", "moved": false}
+{"t": 1796510806.105567, "action": "wkF", "moved": false}
+{"t": 1796510896.764451, "action": "wkF", "moved": false}
+{"t": 1796510924.936463, "action": "bkF", "moved": false}
+{"t": 1796510932.258077, "action": "wkF", "moved": false}
+{"t": 1796511002.818963, "action": "bkF", "moved": false}
+{"t": 1796511044.608424, "action": "bkF", "moved": false}
+{"t": 1796511054.026019, "action": "wkF", "moved": false}
+{"t": 1796511060.868583, "action": "wkF", "moved": false}
+{"t": 1796511064.619818, "action": "bkF", "moved": false}
+{"t": 1796511070.980213, "action": "bkF", "moved": false}
+{"t": 1796511361.8312871, "action": "bkF", "moved": false}
+{"t": 1796511370.801336, "action": "bkF", "moved": false}
+{"t": 1796511373.82944, "action": "bkF", "moved": false}
+{"t": 1796511395.7293692, "action": "bkF", "moved": false}
+{"t": 1796511398.282023, "action": "bkF", "moved": false}
+{"t": 1796511400.8313742, "action": "bkF", "moved": false}
+{"t": 1796511403.34795, "action": "bkF", "moved": false}
+{"t": 1796511748.5602, "action": "bkF", "moved": false}
+{"t": 1796511754.7394528, "action": "bkF", "moved": false}
+{"t": 1796511757.2899368, "action": "bkF", "moved": false}
+{"t": 1796511759.84224, "action": "bkF", "moved": false}
+{"t": 1796511762.722843, "action": "bkF", "moved": false}
+{"t": 1796511765.2722518, "action": "bkF", "moved": false}
+{"t": 1796511767.851543, "action": "bkF", "moved": false}
+{"t": 1796511770.37126, "action": "bkF", "moved": false}
+{"t": 1796511772.891815, "action": "bkF", "moved": false}
+{"t": 1796511775.441718, "action": "bkF", "moved": false}
+{"t": 1796511777.964642, "action": "bkF", "moved": false}
+{"t": 1796511780.5447512, "action": "bkF", "moved": false}
+{"t": 1796511783.122345, "action": "bkF", "moved": false}
+{"t": 1796511785.704082, "action": "bkF", "moved": false}
+{"t": 1796511787.086733, "background": 6}
+{"t": 1796511795.3443992, "background": 6}
+{"t": 1796511811.2273889, "learn": "orange", "valence": -1, "frames": 3}
+{"t": 1796511822.899812, "learn": "orange", "valence": -1, "frames": 3}
+{"t": 1796511876.3836281, "learn": "pizza", "valence": 1, "frames": 3}
+{"t": 1796511892.564403, "action": "bkF", "moved": true}
+{"t": 1796511900.094003, "action": "bkF", "moved": true}
+{"t": 1796511920.822382, "action": "bkF", "moved": true}
+{"t": 1796511941.94591, "action": "wkF", "moved": true}
+{"t": 1796512144.95239, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512147.984661, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512150.98753, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512154.047051, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512157.077897, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512160.10983, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512163.166131, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512166.193692, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512169.22674, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512172.258081, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512175.260565, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512178.290795, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512181.315819, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512184.375669, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512187.4641411, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512190.466965, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512193.499939, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512196.525009, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512199.558727, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512202.5853, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512205.621624, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512208.672964, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512211.678397, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512214.708884, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512217.734818, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512222.1133819, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512225.689749, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512228.720203, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512232.587599, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512237.055982, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512240.096344, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512243.117571, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512246.299336, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512250.648549, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512255.3282921, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512258.361233, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512261.4191449, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512264.4758341, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512267.509674, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512270.540399, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512273.5700648, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512276.6311848, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512279.7207448, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512282.752737, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512285.867689, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512288.927218, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512291.9900548, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512295.0528781, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512298.0800471, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512301.112947, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512304.3542888, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512307.4109771, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512310.415422, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512313.441681, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512328.995191, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512332.027416, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512335.536004, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512338.53731, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512343.575954, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512347.205686, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512350.2648902, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512353.293361, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512356.2952268, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512359.3225322, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512362.354542, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512365.381692, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512368.38547, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512371.412457, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512374.441107, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512377.4719748, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512380.476597, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512383.533355, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512386.563745, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512389.598049, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512392.623326, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512395.625501, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512398.625957, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512401.656201, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512404.686975, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512407.714802, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512410.74416, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512413.749695, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512416.7771058, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512419.805512, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512422.807167, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512425.86692, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512428.895472, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512431.955351, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512434.988349, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512438.047858, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512441.073925, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512444.1319292, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512447.132015, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512450.161438, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512453.195462, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512456.2865732, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512459.344779, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512462.3480399, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512465.402665, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512471.408951, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512477.3800662, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512480.947218, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512484.0128798, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512487.0345678, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512490.0675929, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512493.632171, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512496.664598, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512499.7288132, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512502.7822762, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512505.8132339, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512508.820268, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512511.848393, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512514.939153, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512518.32648, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512521.4164019, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512524.479088, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512527.568137, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512530.568668, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512533.663137, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512536.749135, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512539.809757, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512542.868639, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512545.9323862, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512548.95848, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512551.9603221, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512555.0814981, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512558.230232, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512561.259433, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512564.3518982, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512567.409193, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512570.409407, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512573.4990149, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512576.499763, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512579.620181, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512582.644206, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512587.2374861, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512590.296531, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512593.3275552, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512596.360805, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512599.360946, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512602.481189, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512605.5184178, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512608.567903, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512611.568504, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512615.141462, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512618.31818, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512621.349798, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512624.8283288, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512628.2777832, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512632.568049, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512635.573267, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512638.599046, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512641.602665, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512644.625144, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512647.717709, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512651.138906, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512654.167646, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512658.395833, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512661.5831249, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512664.60616, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512667.7863219, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512670.970502, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512674.332372, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512677.419723, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512680.835395, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512683.8653498, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512687.557944, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512691.25135, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512694.8779678, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512698.061124, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512701.236756, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512704.2972648, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512707.536692, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512710.565516, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512713.5779672, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512716.928446, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512718.6375282, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512721.819593, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512724.849098, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512727.906807, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512754.612709, "reset": true, "background": 138, "shots": {"pizza": 12, "orange": 12, "cheese": 12}, "video": "IMG_8541.mov"}
+{"t": 1796512757.399206, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512760.461109, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512764.8694248, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512767.964128, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512771.019597, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512782.243256, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512785.33081, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512788.3337998, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512791.42532, "action": "reward", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512794.448123, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512797.45171, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512800.480835, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512803.541075, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512807.8984032, "action": "reward", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512810.922335, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512833.212408, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512836.239151, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512839.902217, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512842.9063401, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512845.931953, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512848.9607291, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512852.020639, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512855.0502028, "action": "reward", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512858.111212, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512861.469604, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512865.195961, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512868.4898791, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512871.8621628, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512875.424279, "action": "reward", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512879.080796, "action": "reward", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512882.1135738, "action": "reward", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512885.290894, "action": "reward", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512888.863084, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512891.88887, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512894.919678, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512898.012836, "action": "reward", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512901.041782, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512904.2537851, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512908.484446, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512912.595016, "action": "reward", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512918.5933099, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512923.788449, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512926.812952, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512969.9592068, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512973.020266, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512976.107454, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512979.1366441, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512982.228093, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512985.2579992, "action": "neutral", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512994.352056, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796512998.102404, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513001.129854, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513004.193417, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513007.344338, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513010.671217, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513013.727206, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513016.729995, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513019.730431, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513022.854402, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513025.905855, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513029.00372, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513032.028415, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513035.0897, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513038.0940318, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513041.2451992, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513044.302196, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513047.327072, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513050.329761, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513053.388997, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513056.450855, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513059.484766, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513062.508972, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513065.7810261, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513068.80905, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513071.837962, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513074.873683, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513077.901557, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513080.992716, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513084.017844, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513087.051064, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513090.051643, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513093.171556, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513096.233026, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513099.4991832, "action": "punish", "manual": false, "pos": 0, "moved": true}
+{"t": 1796513102.5040262, "action": "punish", "manual": false, "pos": -3, "moved": true}
+{"t": 1796513105.619946, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513106.0251431, "action": "center", "manual": true, "pos": -4, "moved": true}
+{"t": 1796513109.282795, "action": "punish", "manual": false, "pos": 0, "moved": true}
+{"t": 1796513112.3120918, "action": "punish", "manual": false, "pos": -3, "moved": true}
+{"t": 1796513115.341683, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513118.404257, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513119.0943701, "action": "reward", "manual": true, "pos": -4, "moved": true}
+{"t": 1796513125.001578, "action": "punish", "manual": false, "pos": -2, "moved": true}
+{"t": 1796513128.0305579, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513131.0313869, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513131.695914, "action": "neutral", "manual": true, "pos": -4, "moved": true}
+{"t": 1796513134.749106, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513134.859485, "action": "punish", "manual": true, "pos": -4, "moved": true}
+{"t": 1796513137.8731499, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513138.262023, "action": "punish", "manual": true, "pos": -4, "moved": true}
+{"t": 1796513140.795763, "action": "punish", "manual": true, "pos": -4, "moved": true}
+{"t": 1796513141.754325, "action": "center", "manual": true, "pos": -4, "moved": true}
+{"t": 1796513146.513634, "action": "punish", "manual": false, "pos": 0, "moved": true}
+{"t": 1796513149.513953, "action": "punish", "manual": false, "pos": -3, "moved": true}
+{"t": 1796513152.56953, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513155.57625, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513158.600814, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513161.719907, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513164.751096, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513167.782049, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513170.8691998, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513173.9315999, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513176.989068, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513179.9912808, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513183.170642, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513186.46654, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513189.46936, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513192.711776, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513195.8320389, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513199.039275, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513202.045591, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513205.070942, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513208.226206, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513211.2817018, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513214.315409, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513217.3391821, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513220.399946, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513223.459755, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513226.518375, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513229.520292, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513232.552566, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513235.611697, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513238.732022, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513241.789952, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513244.909735, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513247.939327, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513251.032555, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513254.094922, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513257.121483, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513260.156631, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513263.390582, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513266.392674, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513269.420434, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513272.4832761, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513275.486791, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513278.5727592, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513281.6343749, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513284.691471, "action": "punish", "manual": false, "pos": -4, "moved": true}
+{"t": 1796513287.5716648, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513290.723217, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513293.7521422, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513296.781856, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513300.353934, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513303.4760032, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513306.627441, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513309.74622, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513312.896918, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513316.105691, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513319.133421, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513322.135442, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513325.1649249, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513328.2291389, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513331.315596, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513334.469862, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513337.496725, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513340.825781, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513343.827828, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513346.855714, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513350.305422, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513353.367622, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513356.979724, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513360.024374, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513363.057368, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513366.1145978, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513369.267436, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513372.356267, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513375.595579, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513378.869569, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513382.13929, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513385.165737, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513388.285613, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513391.4390411, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513394.558016, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513397.588073, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513400.678827, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513404.009423, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513407.097769, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513410.158527, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513413.27823, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513416.367102, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513419.487927, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513423.084044, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513426.0875251, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513429.1187892, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513432.1812851, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513435.269953, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513438.357051, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513441.5103118, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513445.409128, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513448.6469948, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513451.648534, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513454.798348, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513457.8536232, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513460.888442, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513464.010357, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513467.0985441, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513470.158315, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513473.188582, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513476.549841, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513479.7906141, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513483.358151, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513486.807942, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513490.019555, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513493.3502998, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513496.709829, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513499.7688801, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513502.8556402, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513506.010964, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513509.307232, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513512.371677, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513515.458945, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513519.118999, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513522.153283, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513525.4199831, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513528.570119, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513531.654699, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513535.140408, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513538.290085, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513541.378392, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513544.5607822, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513547.6472802, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513550.679067, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513553.7698638, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513556.8602052, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513559.86207, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513562.978218, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513566.070849, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513569.129807, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513572.400203, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513575.4611552, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513578.486877, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513581.606859, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513584.640129, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513587.7041202, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513590.7298508, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513594.151716, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513597.3020868, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513600.3332129, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513603.393038, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513606.420937, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513609.509998, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513612.543678, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513615.690115, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513618.779946, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513621.8735769, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513624.899369, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513627.9001338, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513630.929604, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513633.960246, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513636.991732, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513640.110938, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513643.140108, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513646.20113, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513649.205439, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513652.2262568, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513655.2915719, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513658.5305002, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513661.744278, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513664.862037, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513667.8639722, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513670.889164, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513673.983213, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513677.040573, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513680.071229, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513683.072107, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513686.0989141, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513689.162616, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513692.489454, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513695.5833879, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513698.64336, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513701.7049532, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513704.733414, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513707.791939, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513710.882944, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513714.2111151, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513717.484822, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513720.631217, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513723.753862, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513726.994976, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513730.055309, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513733.083463, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513736.113625, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513739.38408, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513742.7093, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513745.893429, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513748.9221199, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513752.013949, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513755.344626, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513758.642335, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513761.70511, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513764.764568, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513767.977914, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513771.634665, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513785.340933, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513788.374206, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513791.5249732, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513794.584439, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513797.610147, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513800.764353, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513803.7985332, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513806.825112, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513809.911671, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513812.911943, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513815.942167, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513818.943391, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513821.980082, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513825.034747, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513828.093069, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513831.185143, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513834.244546, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513837.271976, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513840.337472, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513843.3917398, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513846.425977, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513849.512067, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513852.5146189, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513855.5727801, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513858.665664, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513861.7213, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513864.7213771, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513867.781319, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513870.810734, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513873.87357, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513877.028069, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513880.230707, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513883.263618, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513886.2914739, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513889.292091, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513892.4104042, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513895.4427001, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513898.501718, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513901.563476, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513904.593811, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513907.683202, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513910.6853929, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513913.714705, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513916.7425852, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513919.808804, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513922.956293, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513925.957726, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513929.495732, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513932.52356, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513935.642847, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513938.6440718, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513941.7035232, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513944.852611, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513947.859102, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513950.944187, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513954.037282, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513957.064213, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513960.15571, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513963.216306, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513966.216656, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513969.275258, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513972.277992, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513975.30669, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513978.336114, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513981.488204, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513984.51396, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513987.605738, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513990.757857, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513993.902839, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513996.904468, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796513999.967909, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796514002.9954271, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796514006.023982, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796514009.027222, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796514012.055237, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796514015.115999, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796514018.148967, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796514021.1736052, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796514024.359942, "action": "punish", "manual": false, "pos": 0, "moved": false}
+{"t": 1796514027.38526, "action": "punish", "manual": false, "pos": 0, "moved": false}

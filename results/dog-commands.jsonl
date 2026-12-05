@@ -1,0 +1,46 @@
+{"t": 1796509366.252218, "op": "connect", "ok": true, "detail": "None \u00b7 Bittle X+Arm B10_261024 \u00b7 exclusive=True"}
+{"t": 1796509374.402622, "op": "stand", "ok": true, "detail": "balance off"}
+{"t": 1796509374.4533179, "op": "skill wkF", "ok": true, "detail": "ok"}
+{"t": 1796509374.4685419, "op": "joint 0", "ok": true, "detail": "30\u00b0"}
+{"t": 1796509374.53899, "op": "raw g?", "ok": true, "detail": "Gyro state: Update-1 Balance-0 Print-0 Frequency-1 | g"}
+{"t": 1796509374.562973, "op": "stop", "ok": true, "detail": "rest posture, servos off"}
+{"t": 1796509389.418915, "op": "connect", "ok": true, "detail": "/dev/cu.usbmodem5AA90279831 \u00b7 Bittle X B10_260717 \u00b7 exclusive=True"}
+{"t": 1796509451.045044, "op": "connect", "ok": true, "detail": "/dev/cu.usbmodem5AA90279831 \u00b7 Bittle X B10_260717 \u00b7 exclusive=True"}
+{"t": 1796511513.5474749, "op": "connect", "ok": true, "detail": "/dev/cu.usbmodem5AA90279831 \u00b7 None None \u00b7 exclusive=True"}
+{"t": 1796511729.4612029, "op": "connect", "ok": true, "detail": "None \u00b7 Bittle X B10_260717 \u00b7 exclusive=True"}
+{"t": 1796511858.371922, "op": "stand", "ok": true, "detail": "balance off"}
+{"t": 1796511861.972142, "op": "rest", "ok": true, "detail": "rest posture, servos off"}
+{"t": 1796511869.742141, "op": "stand", "ok": true, "detail": "balance off"}
+{"t": 1796511892.842439, "op": "skill bkF", "ok": true, "detail": "ok"}
+{"t": 1796511894.730449, "op": "stand", "ok": true, "detail": "balance off"}
+{"t": 1796511900.430656, "op": "skill bkF", "ok": true, "detail": "ok"}
+{"t": 1796511902.473647, "op": "stand", "ok": true, "detail": "balance off"}
+{"t": 1796511921.25199, "op": "skill bkF", "ok": true, "detail": "ok"}
+{"t": 1796511923.2024808, "op": "stand", "ok": true, "detail": "balance off"}
+{"t": 1796511942.5229812, "op": "skill wkF", "ok": true, "detail": "ok"}
+{"t": 1796511944.5337029, "op": "stand", "ok": true, "detail": "balance off"}
+{"t": 1796513098.9388201, "op": "stand", "ok": true, "detail": "balance off"}
+{"t": 1796513099.720608, "op": "skill bkF", "ok": true, "detail": "ok"}
+{"t": 1796513101.999645, "op": "stand", "ok": true, "detail": "balance off"}
+{"t": 1796513103.021, "op": "skill bkF", "ok": true, "detail": "ok"}
+{"t": 1796513104.311415, "op": "stand", "ok": true, "detail": "balance off"}
+{"t": 1796513106.5005171, "op": "skill wkF", "ok": true, "detail": "ok"}
+{"t": 1796513109.260385, "op": "stand", "ok": true, "detail": "balance off"}
+{"t": 1796513109.6805382, "op": "skill bkF", "ok": true, "detail": "ok"}
+{"t": 1796513112.049781, "op": "stand", "ok": true, "detail": "balance off"}
+{"t": 1796513112.800863, "op": "skill bkF", "ok": true, "detail": "ok"}
+{"t": 1796513113.9699478, "op": "stand", "ok": true, "detail": "balance off"}
+{"t": 1796513119.670679, "op": "skill wkF", "ok": true, "detail": "ok"}
+{"t": 1796513121.470902, "op": "stand", "ok": true, "detail": "balance off"}
+{"t": 1796513123.3300102, "op": "skill wh", "ok": true, "detail": "ok"}
+{"t": 1796513124.948742, "op": "stand", "ok": true, "detail": "balance off"}
+{"t": 1796513126.000721, "op": "skill bkF", "ok": true, "detail": "ok"}
+{"t": 1796513127.590963, "op": "stand", "ok": true, "detail": "balance off"}
+{"t": 1796513132.511366, "op": "skill sit", "ok": true, "detail": "ok"}
+{"t": 1796513142.8298712, "op": "stand", "ok": true, "detail": "balance off"}
+{"t": 1796513143.701236, "op": "skill wkF", "ok": true, "detail": "ok"}
+{"t": 1796513146.459682, "op": "stand", "ok": true, "detail": "balance off"}
+{"t": 1796513146.821312, "op": "skill bkF", "ok": true, "detail": "ok"}
+{"t": 1796513149.0422468, "op": "stand", "ok": true, "detail": "balance off"}
+{"t": 1796513149.851386, "op": "skill bkF", "ok": true, "detail": "ok"}
+{"t": 1796513151.051747, "op": "stand", "ok": true, "detail": "balance off"}

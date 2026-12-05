@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../XXX-XX-CRISPAI-UBER/brand/crispai.css">
+<style>body{background:var(--bg);color:var(--ink);font:16px/1.45 var(--sans);margin:0;padding:18px 22px}h1{font-size:22px;margin:0 0 4px}h2{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:22px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:7px 9px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}th{color:var(--muted);font-weight:600}
+tr.fly td{font-weight:700;color:var(--accent)}img{max-width:100%;border-radius:8px;border:1px solid var(--line)}.sub{color:var(--muted);font-size:14px}pre{background:var(--surface);padding:10px;border-radius:8px;font-size:13px;overflow:auto;max-height:340px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}</style></head><body>
+<h1>FlyEye output</h1><div class="sub" id="st">waiting for the first run…</div>
+<div id="res"></div>
+<h2>Artifacts</h2><div class="grid" id="imgs"></div>
+<h2>Live training log</h2><pre id="log">—</pre>
+<script>
+const esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+(async()=>{
+ try{const r=await (await fetch('results.json?'+Date.now())).json();
+  document.getElementById('st').textContent='updated '+r.updated;
+  const cols=r.columns;document.getElementById('res').innerHTML='<h2>'+esc(r.title)+'</h2><table><tr>'+cols.map(c=>`<th>${esc(c)}</th>`).join('')+'</tr>'+
+   r.rows.map(x=>`<tr class="${x.fly?'fly':''}">`+cols.map(c=>`<td>${esc(x[c])}</td>`).join('')+'</tr>').join('')+'</table><p class="sub">'+esc(r.note||'')+'</p>'}catch(e){}
+ try{const a=await (await fetch('artifacts.json?'+Date.now())).json();
+  document.getElementById('imgs').innerHTML=a.map(x=>`<div><img src="${esc(x.src)}?${Date.now()}"><div class="sub">${esc(x.cap)}</div></div>`).join('')}catch(e){}
+ try{const t=await (await fetch('train.log?'+Date.now())).text();document.getElementById('log').textContent=t.split('\n').slice(-40).join('\n')}catch(e){}
+})();setTimeout(()=>location.reload(),8000);
+</script></body></html>

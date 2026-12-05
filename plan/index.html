@@ -1,0 +1,40 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="darkreader-lock">
+<title>FIREFLY — Hackathon Plan</title><link rel="stylesheet" href="/brand.css"><script src="/planes.js" defer></script>
+<style>
+body{margin:0;background:var(--bg);color:var(--ink);font:24px/1.45 var(--sans)}
+.w{max-width:1100px;margin:0 auto;padding:28px 28px 60px}
+h1{font-size:52px;margin:0}h2{font-size:22px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:34px 0 10px}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:center}.pill{border:1px solid var(--line);border-radius:999px;padding:4px 16px;font-size:20px}
+.rev{background:var(--accent);color:var(--bg);font-weight:700}
+#clock{font:700 64px var(--mono);margin-left:auto}#clock small{display:block;font-size:18px;color:var(--muted);text-align:right}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:10px 0}
+.warn{border-color:#f59e0b}.warn b{color:#f59e0b}
+.step{display:flex;gap:18px;align-items:center;padding:12px 18px;border-radius:12px;margin:6px 0;background:var(--surface);border:1px solid var(--line)}
+.step .tm{font:700 24px var(--mono);min-width:90px}.step .ic{font-size:30px;min-width:40px}
+.step.done{opacity:.55}.step.block{border-color:#f59e0b}.step.doing{border-color:var(--accent);border-width:2px}
+code{font:18px var(--mono);word-break:break-all}a{color:var(--accent)}ul{margin:4px 0}
+.bar{height:16px;background:var(--line);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--brand-gradient,var(--accent))}
+</style></head><body><div class="w">
+<div class="top"><h1 id="ti">…</h1><a class="pill rev" id="rev" href="/STATUS.html#history">REV —</a><div id="clock"></div></div>
+<p id="pitch"></p><div class="bar"><i id="pb"></i></div>
+<div id="dec" class="box"></div><h2>🐕 Dog checks (live, every ~20 s) <span id="cat" style="text-transform:none"></span></h2><div id="chk"></div><div class="box">📕 <a href="/plan/redbook.html" style="font-size:28px">Open the Red Book — diagrams &amp; fixes</a></div><div id="blk" class="box warn"></div>
+<h2>Results so far</h2><div class="box"><div id="src" style="color:var(--muted);font-size:18px"></div><table id="res" style="width:100%;font-size:24px;border-collapse:collapse"></table><div style="margin-top:8px"><a id="simlink" target="_blank">▶ Open the live simulator</a></div></div>
+<h2>Timeline</h2><div id="steps"></div>
+<h2>Fallback</h2><div class="box" id="fb"></div>
+<h2>The 3 rules</h2><div class="box"><ul id="rules"></ul></div>
+<h2>Submit</h2><div class="box" id="sub"></div>
+<h2>More</h2><div class="box"><a href="/docket/">🎞️ Video docket</a> · <a href="/STATUS.html">Project status</a> · <a href="/control">Control plane</a></div>
+</div><script>
+const ic={done:'✅',doing:'▶️',block:'⛔',todo:'⬜'};let P;
+async function load(){P=await (await fetch('plan.json?'+Date.now())).json();const v=await (await fetch('/version.json?'+Date.now())).json();
+rev.textContent='REV '+v.version;ti.textContent='🪰 '+P.title;pitch.textContent=P.pitch;
+dec.innerHTML='<b>Decision:</b> '+P.decision;blk.style.display=P.blocker?'':'none';blk.innerHTML='<b>⛔ Blocked:</b> <code>'+(P.blocker||'')+'</code>';
+steps.innerHTML=P.steps.map(s=>`<div class="step ${s.s}"><span class="tm">${s.t}</span><span class="ic">${ic[s.s]}</span><span>${s.x}</span></div>`).join('');
+pb.style.width=Math.round(100*P.steps.filter(s=>s.s=='done').length/P.steps.length)+'%';
+fb.textContent=P.fallback;if(P.results){src.textContent=P.results.source;res.innerHTML="<tr><th align=left>Model</th><th>Threats caught</th><th>False escapes</th><th>React ms</th></tr>"+P.results.rows.map(r=>`<tr style="${r.model=="connectome"?"color:var(--accent);font-weight:700":""}"><td>${r.model=="connectome"?"🪰 fly connectome":r.model}</td><td align=center>${r.caught}</td><td align=center>${r.false}</td><td align=center>${r.react_ms??"–"}</td></tr>`).join("");simlink.href=P.sim;}rules.innerHTML=P.rules.map(r=>'<li>'+r+'</li>').join('');
+sub.innerHTML=`<a href="${P.submit.form}" target="_blank">Submission form ↗</a><br>${P.submit.fields}<br>Kit: <a href="${P.submit.kit}" target="_blank">${P.submit.kit}</a>`;}
+function tick(){if(!P)return;const m=Math.max(0,(new Date(P.deadline)-new Date())/6e4|0);clock.innerHTML=`${m/60|0}:${String(m%60).padStart(2,'0')}<small>left until 4:00 PM</small>`;}
+async function chkload(){try{const c=await (await fetch("checks.json?"+Date.now())).json();cat.textContent="checked "+c.at;chk.innerHTML=c.checks.map(x=>`<div class="step ${x.s}"><span class="ic">${ic[x.s]}</span><span><b>${x.k}</b><br><small style="color:var(--muted)">${x.d}</small></span></div>`).join("");}catch(e){}}
+load();chkload();setInterval(load,15000);setInterval(chkload,5000);setInterval(tick,1000);
+</script></body></html>

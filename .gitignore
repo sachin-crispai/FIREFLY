@@ -28,3 +28,20 @@ build/
 dist/
 .pytest_cache/
 .ruff_cache/
+
+# Video docket — videos + thumbs stay on this Mac; the manifest docket/docket.json is tracked
+docket/videos/
+docket/thumbs/
+docket/.incoming/
+control.json
+assets/
+docket/inbox/
+flybrain/
+.hackenv/
+
+# dog control daemon owner key
+dog/.owner-key
+
+# hackathon local env symlink + trained brain state
+.venv-accel
+mb/out/brain.json

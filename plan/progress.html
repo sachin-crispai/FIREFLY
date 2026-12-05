@@ -1,0 +1,104 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FIREFLY — Progress</title><link rel="stylesheet" href="../../XXX-XX-CRISPAI-UBER/brand/crispai.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--bg,#0b0f1a);color:var(--ink,#e8ecf8);font:22px/1.4 var(--sans,system-ui)}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 24px 60px}
+h1{font-size:40px;margin:0}h2{font-size:18px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted,#94a3b8);margin:34px 0 10px}
+.top{display:flex;flex-wrap:wrap;gap:18px;align-items:baseline;justify-content:space-between}
+#cd{font:800 48px/1 var(--mono,monospace);color:#fbbf24}#cd.late{color:#f87171}
+.sub{color:var(--muted,#94a3b8);font-size:18px}
+ul{list-style:none;margin:0;padding:0}li{background:var(--surface,#111827);border:1px solid var(--line,#1f2937);border-radius:14px;padding:14px 18px;margin:8px 0;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.i{font-size:26px;width:34px;flex:none}.k{font-weight:700}.v{margin-left:auto;color:#7dd3fc;font-family:var(--mono,monospace);font-size:19px}
+.n{width:100%;color:var(--muted,#94a3b8);font-size:17px;padding-left:48px}
+.t{font:700 19px var(--mono,monospace);color:#fbbf24;width:70px;flex:none}.who{font-size:15px;border:1px solid var(--line,#334155);border-radius:999px;padding:2px 10px;color:var(--muted,#94a3b8)}
+li.done{opacity:.55}li.block{border-color:#ef4444}li.warn{border-color:#f59e0b}li.ask{border-color:#38bdf8}
+a{color:inherit}.live{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.box{background:var(--surface,#111827);border:1px solid var(--line,#1f2937);border-radius:14px;padding:14px 18px}
+.big{font-size:34px;font-weight:800}.ok{color:#4ade80}.bad{color:#f87171}.mid{color:#fbbf24}
+img.x{width:100%;max-width:320px;border-radius:10px;image-rendering:pixelated}
+@media(max-width:640px){body{font-size:18px}h1{font-size:28px}#cd{font-size:32px}.v{margin-left:0}.n{padding-left:0}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px}.ctl button,.btn{font:700 22px var(--sans,system-ui);padding:16px 22px;border-radius:14px;border:0;cursor:pointer;background:#1e293b;color:#e8ecf8;text-decoration:none;text-align:center}
+.ctl small{font-weight:400;font-size:14px;color:#cbd5e1}.ctl .pz{background:#15803d}.ctl .or{background:#c2410c}.ctl .cu{background:#a16207}.ctl .arm{background:#334155;min-width:260px}.ctl .arm.on{background:#dc2626}
+#ctlmsg{margin-top:8px;font-size:18px}
+.track{display:flex;gap:6px;margin:4px 0 12px}.track div{flex:1;text-align:center;padding:10px 0;border-radius:10px;background:#1e293b;font:700 18px var(--mono,monospace);color:#64748b}
+.track div.c{outline:2px solid #64748b}.track div.on{background:#fbbf24;color:#0b0f1a}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(140px,200px));gap:8px}.pad button{font:700 22px var(--sans,system-ui);padding:16px;border-radius:14px;border:0;cursor:pointer;background:#1e293b;color:#e8ecf8}
+.pad small{font-weight:400;font-size:14px;color:#cbd5e1}.pad .ctr{background:#0369a1}.ctl .big3{min-width:260px;font-size:26px;padding:22px}
+</style></head><body><div class="wrap">
+<div class="top"><img src="boots.jpg" alt="Boots" style="height:150px;border-radius:16px;border:3px solid #fbbf24"><div><h1>🪰 CRISPAI Boots — where we are</h1><div class="sub">Display plane · updates itself every 3 s · <a href="../STATUS.html">← dashboard</a> · GPU / jobs live on the <a href="/control">control plane</a></div></div>
+<div><div class="sub">to deadline 16:00</div><div id="cd">—</div></div></div>
+
+<h2>🎮 Trainer controls</h2>
+<div class="ctl">
+ <button id="b_bg">1 · Learn background<br><small>floor only, nothing in view</small></button>
+ <button id="b_arm" class="arm">2 · Dog moves: OFF<br><small>click to arm (dog stands)</small></button>
+ <button id="b_vid">↺ Train from video</button>
+</div>
+<h2>📍 Position — keep the dog centred <span id="posv" style="color:#fbbf24;text-transform:none;letter-spacing:0">position 0</span></h2>
+<div class="track" id="track"></div><div class="sub" id="homev" style="margin:-4px 0 10px">🎯 home: not set</div>
+<div class="pad">
+ <div></div><button id="n_f">⬆ front<br><small>≈1 inch</small></button><div></div>
+ <button id="n_l">⟲ left<br><small>small turn</small></button><button id="d_ct" class="ctr">🏠 BOOTS</button><button id="n_r">⟳ right<br><small>small turn</small></button>
+ <div></div><button id="n_b">⬇ back<br><small>≈1 inch</small></button><div></div>
+</div>
+<div class="ctl" style="margin-top:10px"><button id="d_sc">🎯 Set BOOTS home here<br><small>Boots on his BOOTS mat</small></button>
+ <span class="btn" style="background:#0f172a">step <button id="s_m" style="padding:4px 12px">−</button> <b id="s_v">0.50</b> s <button id="s_p" style="padding:4px 12px">+</button><br><small>4 steps should ≈ 1 foot</small></span></div>
+
+<h2>🐶 Behaviour</h2>
+<div class="ctl">
+ <button id="d_rw" class="pz big3">🐶 Happy / Reward dog<br><small>goes forward + dances</small></button>
+ <button id="d_nt" class="cu big3">🥤 Neutral dog<br><small>sits down</small></button>
+ <button id="d_pn" class="or big3">🍊 Punish dog<br><small>jumps up “no!” + backs away</small></button>
+</div>
+<h2>📚 Teach the brain (show the object, then click)</h2>
+<div class="ctl">
+ <button id="b_pz" class="pz">Teach 🍕 = reward</button><button id="b_or" class="or">Teach 🍊 = punish</button><button id="b_cu" class="cu">Teach 🥤 = neutral</button>
+ <a class="btn" href="http://127.0.0.1:8811/" target="_blank">open full trainer ↗</a>
+</div><div class="sub" id="ctlmsg">—</div>
+<h2>Live right now</h2>
+<div class="live">
+ <div class="box"><div class="sub">🍕/🍊 trainer decision</div><div id="dec" class="big">—</div><div class="sub" id="decd"></div></div>
+ <div class="box"><div class="sub">🐶 dog camera (XIAO, Bluetooth)</div><img class="x" id="xi" alt="no picture yet"><div class="sub" id="xa"></div></div>
+ <div class="box"><div class="sub">🪰 FlyEye threat</div><div id="fe" class="big">—</div><div class="sub" id="fed"></div></div>
+ <div class="box"><div class="sub">🐕 dog (via dogd)</div><div id="dh"></div></div>
+</div>
+
+<h2>✅ Working</h2><ul id="working"></ul>
+<h2>📊 Results we can show</h2><ul id="results"></ul>
+<h2>⛔ Gaps</h2><ul id="gaps"></ul>
+<h2>➡️ Next steps</h2><ul id="next"></ul>
+<div class="sub" id="upd" style="margin-top:20px"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id),E=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let DL=null;const T='http://127.0.0.1:8811';
+async function load(){try{const p=await (await fetch('progress.json?'+Date.now())).json();DL=new Date(p.deadline);
+ $('working').innerHTML=p.working.map(([k,v,u])=>`<li class="done" style="opacity:1"><span class="i">✅</span><span class="k">${u?`<a href="${u}">${E(k)}</a>`:E(k)}</span><span class="v">${E(v)}</span></li>`).join('');
+ $('results').innerHTML=p.results.map(([k,v,n])=>`<li><span class="i">📊</span><span class="k">${E(k)}</span><span class="v">${E(v)}</span><span class="n">${E(n)}</span></li>`).join('');
+ $('gaps').innerHTML=p.gaps.map(([s,k])=>`<li class="${s}"><span class="i">${s=='block'?'⛔':'⚠️'}</span><span class="k">${E(k)}</span></li>`).join('');
+ $('next').innerHTML=p.next.map(([t,w,k,s])=>`<li class="${s}"><span class="i">${{done:'✅',todo:'⬜',ask:'❓',doing:'⏳'}[s]||'⬜'}</span><span class="t">${E(t)}</span><span class="k" style="flex:1">${E(k)}</span><span class="who">${E(w)}</span></li>`).join('');
+ $('upd').textContent='list updated '+p.updated}catch(e){}}
+async function live(){
+ try{const r=await (await fetch(T+'/state')).json();const m={approach:['🍕 APPROACH','ok'],avoid:['🍊 AVOID','bad'],sit:['🥤 SIT','mid'],none:['· floor ·','']}[r.decision]||['—',''];
+  $('dec').textContent=m[0];$('dec').className='big '+m[1];if(r.pos!=null)track(r.pos);$('homev').textContent=`🏠 BOOTS home: ${r.home?'set ✓':'not set — put Boots on the mat, press 🎯'} · forward axis ${r.axis?'learned ✓':'learns on first Happy/Punish'} · camera sees Boots: ${r.dog_seen?'yes ('+r.dog_seen+')':'no'}`;if(r.step_s){stepS=r.step_s;$('s_v').textContent=stepS.toFixed(2)}if(r.armed!=null&&r.armed!=armed){armed=r.armed;$('b_arm').classList.toggle('on',armed);$('b_arm').innerHTML=(armed?'2 · Dog moves: ON':'2 · Dog moves: OFF')+'<br><small>'+(armed?'click to STOP (dog rests)':'click to arm (dog stands)')+'</small>'}$('decd').textContent=`drive ${(+r.drive).toFixed(2)} · ${r.armed?'DOG ARMED':'dry run'} · ${r.dog}`;
+  $('xi').src='http://127.0.0.1:8811/xiao.jpg?'+Date.now();$('xa').textContent=r.xiao_age==null?'no dog-camera picture':(r.xiao_age<2?'live':'stale '+r.xiao_age+' s')}
+ catch(e){$('dec').textContent='trainer off';$('decd').textContent='bin/valence up'}
+ try{const f=await (await fetch('../eye/out/escape.json?'+Date.now())).json();$('fe').textContent=f.escape?'ESCAPE '+f.dir:'calm';$('fe').className='big '+(f.escape?'bad':'ok');
+  $('fed').textContent='threat '+(+f.threat).toFixed(2)+' · '+((Date.now()/1000-f.t)|0)+' s ago'}catch(e){$('fe').textContent='FlyEye off'}
+ try{const d=await (await fetch(T+'/dog')).json();$('dh').innerHTML=`<div>${d.connected?'✅':'⛔'} Dog connected ${E(d.port||'')}</div><div>${d.voltage&&!d.low_power?'✅':'⚠️'} Battery ${d.voltage??'?'} V</div><div class="sub">${E(d.error||'mode '+d.mode)}</div>`}catch(e){$('dh').textContent='dog status unavailable'}}
+function tick(){if(!DL)return;const s=(DL-new Date())/1000,a=Math.abs(s);$('cd').textContent=(s<0?'-':'')+((a/3600)|0)+':'+String(((a%3600)/60)|0).padStart(2,'0')+':'+String((a%60)|0).padStart(2,'0');$('cd').className=s<900?'late':''}
+let armed=false;
+async function P(path,msg){$('ctlmsg').textContent=msg+' …';try{const r=await (await fetch(T+path,{method:'POST'})).json();$('ctlmsg').textContent=msg+' → '+JSON.stringify(r);return r}catch(e){$('ctlmsg').textContent='trainer not reachable ('+e+')'}}
+$('b_bg').onclick=()=>P('/background','learn background');
+$('b_pz').onclick=()=>P('/learn?label=pizza','🍕 reward');$('b_or').onclick=()=>P('/learn?label=orange','🍊 punish');$('b_cu').onclick=()=>P('/learn?label=cheese','🥤 neutral');
+$('b_vid').onclick=()=>P('/reset?video=1','train from video');
+$('b_arm').onclick=async()=>{const r=await P('/arm?on='+(armed?0:1),armed?'disarm':'arm');if(r){armed=r.armed;$('b_arm').classList.toggle('on',armed);
+ $('b_arm').innerHTML=(armed?'2 · Dog moves: ON':'2 · Dog moves: OFF')+'<br><small>'+(armed?'click to STOP (dog rests)':'click to arm (dog stands)')+'</small>'}};
+for(const [id,k,m] of [['n_f','nudge_f','⬆ front'],['n_b','nudge_b','⬇ back'],['n_l','nudge_l','⟲ left'],['n_r','nudge_r','⟳ right'],['d_rw','reward','🐶 happy dog'],['d_nt','neutral','🥤 neutral dog'],['d_pn','punish','🍊 punish dog'],['d_ct','center','↩ back to centre'],['d_sc','setcenter','🎯 centre set']])
+ $(id).onclick=()=>P('/do?kind='+k,m);
+function track(pos){$('track').innerHTML=[-4,-3,-2,-1,0,1,2,3,4].map(i=>`<div class="${i==pos?'on':''} ${i==0?'c':''}">${i>0?'+':''}${i}</div>`).join('');$('posv').textContent='position '+(pos>0?'+':'')+pos+'  (−4 … +4)'}
+track(0);let stepS=0.5;
+async function setStep(v){const r=await P('/set?step_s='+v.toFixed(2),'step length');if(r){stepS=r.step_s;$('s_v').textContent=stepS.toFixed(2)}}
+$('s_m').onclick=()=>setStep(stepS-0.05);$('s_p').onclick=()=>setStep(stepS+0.05);
+load();live();setInterval(load,3000);setInterval(live,1500);setInterval(tick,1000);
+</script></body></html>

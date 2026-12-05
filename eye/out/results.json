@@ -1,0 +1,61 @@
+{
+ "title": "Looming detection \u2014 connectome optic lobe vs same-size baselines",
+ "updated": "13:22:07",
+ "columns": [
+  "model",
+  "params",
+  "epochs",
+  "acc %",
+  "false alarm % (dim)",
+  "bright looms acc %",
+  "far looms (small) acc %",
+  "3x noise acc %",
+  "CPU ms (1 core)",
+  "CoreML ms"
+ ],
+ "rows": [
+  {
+   "model": "FlyEye (connectome)",
+   "fly": true,
+   "params": 2372,
+   "epochs": 4,
+   "acc %": "99.3",
+   "false alarm % (dim)": "0.0",
+   "bright looms acc %": "\u2026",
+   "far looms (small) acc %": "\u2026",
+   "3x noise acc %": "\u2026",
+   "CoreML ms": "\u2026",
+   "CPU ms (1 core)": "29.5*"
+  },
+  {
+   "model": "TinyCNN (standard baseline)",
+   "fly": false,
+   "params": 2416,
+   "epochs": 12,
+   "acc %": "98.4",
+   "false alarm % (dim)": "0.0",
+   "bright looms acc %": "49.2",
+   "far looms (small) acc %": "74.5",
+   "3x noise acc %": "98.6",
+   "CoreML ms": "0.27",
+   "CPU ms (1 core)": "0.19"
+  }
+ ],
+ "efficiency": {
+  "TinyCNN (standard baseline)": {
+   "100": "53.2 \u00b1 1.6",
+   "300": "67.9 \u00b1 8.8",
+   "6000": "98.4"
+  },
+  "FlyEye (connectome)": {
+   "6000": "99.3"
+  }
+ },
+ "all_lrs": {
+  "cnn N=100 lr=None": "53.2 \u00b1 1.6",
+  "cnn N=300 lr=None": "67.9 \u00b1 8.8",
+  "cnn N=6000 lr=None": "98.4",
+  "flyeye N=6000 lr=None": "99.3"
+ },
+ "note": "Test: 2,000 held-out synthetic clips (50% looms). Mean \u00b1 sd over seeds. Data-efficiency: {\"TinyCNN (standard baseline)\": {\"100\": \"53.2 \\u00b1 1.6\", \"300\": \"67.9 \\u00b1 8.8\", \"6000\": \"98.4\"}, \"FlyEye (connectome)\": {\"6000\": \"99.3\"}}"
+}

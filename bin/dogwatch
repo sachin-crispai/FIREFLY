@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# dogwatch — every 20 s: is the dog on USB, battery up? (IR socket dropped: the eye is the laptop/phone camera) Writes plan/checks.json for the plan page.
+# Pauses while results/.busy exists (a real run owns the serial port).
+cd "$(dirname "$0")/../flybrain"; OUT=../plan/checks.json
+while true; do
+  [ -e ../results/.busy ] && { sleep 5; continue; }
+  # Several usbmodems can be present (the XIAO eye is one too): use the one that answers like the dog.
+  P=""; R=""
+  for Q in $(ls /dev/cu.usbmodem* 2>/dev/null); do
+    R=$(timeout 40 uv run flybrain-bittle probe --port "$Q" 2>&1); P="$Q"
+    grep -q "verdict:  OK" <<<"$R" && break
+  done
+  python3 - "$P" "$R" > $OUT.tmp <<'PY'
+import sys,re,json,time
+p,r=sys.argv[1],sys.argv[2]
+mx={m[0]:int(m[2]) for m in re.findall(r"analog pin (\d+): min (\d+) max (\d+)",r)}
+low=re.search(r"Low power: ([\d.]+)V",r)
+ok_usb=bool(p) and "verdict:  OK" in r
+ir=min(mx.values()) if mx else 0
+c=[{"k":"Dog on USB","s":"done" if ok_usb else "block","d":p or "no /dev/cu.usbmodem* — plug the USB-C cable into the dog"},
+   {"k":"Battery on","s":"block" if low else ("done" if ok_usb else "todo"),"d":("LOW "+low.group(1)+" V — long-press battery button / charge") if low else "no low-power warning"}]
+print(json.dumps({"at":time.strftime("%H:%M:%S"),"checks":c}))
+PY
+  mv $OUT.tmp $OUT; sleep 20
+done

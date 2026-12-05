@@ -1,0 +1,21 @@
+cnn-s0 {'in-dist': 0.987, 'bright looms': 0.492, '3x noise': 0.986, 'far looms (small)': 0.745}
+cnn-s0-n100 {'in-dist': 0.531, 'bright looms': 0.479, '3x noise': 0.514, 'far looms (small)': 0.517}
+cnn-s0-n300 {'in-dist': 0.773, 'bright looms': 0.412, '3x noise': 0.718, 'far looms (small)': 0.62}
+cnn-s1-n100 {'in-dist': 0.501, 'bright looms': 0.425, '3x noise': 0.503, 'far looms (small)': 0.494}
+cnn-s2-n100 {'in-dist': 0.498, 'bright looms': 0.465, '3x noise': 0.495, 'far looms (small)': 0.479}
+flyeye-s0 {'in-dist': 0.995, 'bright looms': 0.492, '3x noise': 0.995, 'far looms (small)': 0.953}
+flyeye-s0-n100 {'in-dist': 0.919, 'bright looms': 0.47, '3x noise': 0.911, 'far looms (small)': 0.769}
+flyeye-s1-n100 {'in-dist': 0.897, 'bright looms': 0.455, '3x noise': 0.891, 'far looms (small)': 0.733}
+Traceback (most recent call last):
+  File "/Volumes/WORK000_CRISPAI/145-00-FIREFLY/eye/eval_ood.py", line 33, in <module>
+    m = build(t); m.load_state_dict(torch.load(OUT / "runs" / f"{t}.pt", map_location="cpu")); m.to(DEV)
+                                    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/WORK000_CRISPAI/145-00-FIREFLY/.venv-accel/lib/python3.13/site-packages/torch/serialization.py", line 1566, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Volumes/WORK000_CRISPAI/145-00-FIREFLY/.venv-accel/lib/python3.13/site-packages/torch/serialization.py", line 796, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+  File "/Volumes/WORK000_CRISPAI/145-00-FIREFLY/.venv-accel/lib/python3.13/site-packages/torch/serialization.py", line 777, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Volumes/WORK000_CRISPAI/145-00-FIREFLY/eye/out/runs/rewired-s0-n100.pt'

@@ -1,0 +1,24 @@
+You are a rigorous ML reviewer (teacher) for a 1-day hackathon. Do NOT use tools; answer from the text below only. In <=200 words: list the 3 most likely ways judges could attack the claim 'the fly connectome makes a better tiny looming detector', and the cheapest fix for each that fits in 60 minutes of compute on one laptop GPU. Then one line: VERDICT on whether the experimental design is fair.
+
+--- DESIGN ---
+"""FlyEye — the fruit-fly optic lobe, wired from the connectome, as a tiny looming detector.
+
+Wiring source: flyvis `fib25-fib19_v2.2.json` (Lappalainen et al., Nature 2024): 65 cell types of the
+Drosophila optic lobe (R1-8 photoreceptors -> lamina -> medulla -> T4/T5 motion -> Tm/TmY), 605 typed,
+SIGNED (excitatory/inhibitory) edges, each with a synapse count at every hexagonal column offset.
+
+How the connectome shapes the model (rule 1 — the brain has to matter):
+  * channels      = the 65 cell types; every column of the eye has one of each
+  * which channel talks to which  = the 605 connectome edges (all other 3,620 pairs are hard zero)
+  * spatial kernel of each edge   = its measured synapse counts per column offset (fixed, not learned)
+  * sign of each edge             = its neurotransmitter sign from the connectome (fixed, not learned)
+  * learned       = ONE gain per edge (605), a bias + time constant per cell type (130), and a readout
+Controls built from the same code: `rewired` (same edges/counts/signs, sources shuffled) — and a
+same-size 3-D CNN (`TinyCNN`) as the standard baseline.
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+
+Baselines: TinyCNN 3-D conv 2416 params (6,12 channels) trained 12 epochs; rewired connectome (same 605 edges, signs, synapse-count kernels, same targets; sources shuffled degree-preserving, no duplicate pairs) 2372 params. FlyEye/rewired trained 4 epochs on 6000 clips. Data-efficiency: N=100/300 clips, 3 seeds. OOD tests: bright looms (training only had dark looms), far/small looms, 3x noise. Early numbers: N=100 FlyEye 88.8%, rewired 67%, CNN 55%; full data CNN 98.4%, FlyEye 97.4% after 1 epoch, rewired 99.0% after 1 epoch; CNN on bright looms 49%, far looms 74.5%.

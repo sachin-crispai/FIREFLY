@@ -1,0 +1,28 @@
+[
+  {
+    "tag": "flyeye-s0",
+    "params": 2372,
+    "onnx_kb": 1603.64,
+    "max_abs_diff": 4.76837158203125e-06,
+    "torch_cpu_ms": 81.356,
+    "ort_cpu_ms": 132.998,
+    "ort_coreml_ms": null,
+    "p90_torch_cpu_ms": 102.465,
+    "p90_ort_cpu_ms": 136.134,
+    "p90_ort_coreml_ms": null,
+    "error": null
+  },
+  {
+    "tag": "cnn-s0",
+    "params": 2416,
+    "onnx_kb": 10.94,
+    "max_abs_diff": 8.58306884765625e-06,
+    "torch_cpu_ms": 0.426,
+    "ort_cpu_ms": 0.282,
+    "ort_coreml_ms": 0.404,
+    "p90_torch_cpu_ms": 0.438,
+    "p90_ort_cpu_ms": 0.287,
+    "p90_ort_coreml_ms": 0.444,
+    "error": null
+  }
+]

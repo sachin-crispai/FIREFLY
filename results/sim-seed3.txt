@@ -1,0 +1,18 @@
+warning: `VIRTUAL_ENV=/Volumes/WORK000_CRISPAI/XXX-XX-CRISPAI-UBER/euclid` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Traceback (most recent call last):
+  File "/Volumes/WORK000_CRISPAI/145-00-FIREFLY/flybrain/.venv/bin/fly-escape", line 10, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Volumes/WORK000_CRISPAI/145-00-FIREFLY/flybrain/demos/fly-escape/src/fly_escape/cli.py", line 327, in main
+    session = SessionLog(
+        a.runs_dir,
+    ...<12 lines>...
+        },
+    )
+  File "/Volumes/WORK000_CRISPAI/145-00-FIREFLY/flybrain/demos/fly-escape/src/fly_escape/session.py", line 30, in __init__
+    base.mkdir(parents=True)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/sachin/.local/share/uv/python/cpython-3.13.2-macos-x86_64-none/lib/python3.13/pathlib/_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: 'runs/escape-20261205-122604-1'

@@ -1,0 +1,41 @@
+warning: `VIRTUAL_ENV=/Volumes/WORK000_CRISPAI/XXX-XX-CRISPAI-UBER/euclid` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+fly-escape: mock: simulated Bittle X + Arm | mode escape (after calibration) | driver connectome | left pin 36 (default, not calibrated) | logging to runs/escape-20261205-122604-1
+fly-escape: random approaches, seed 2
+fly-escape: calibrating: keep hands away from the sensor for 2 s
+fly-escape: calibrated: left 3398 +- 28, right 3438 +- 25
+fly-escape: ESCAPE: bkF (threat left)
+fly-escape: ESCAPE: bkF (threat right)
+fly-escape: ESCAPE: bkF (threat right)
+fly-escape: ESCAPE: bkF (threat ahead)
+fly-escape: ESCAPE: bkF (threat ahead)
+fly-escape: ESCAPE: bkF (threat ahead)
+fly-escape: ESCAPE: bkF (threat right)
+fly-escape: ESCAPE: bkF (threat right)
+fly-escape: ESCAPE: bkF (threat right)
+fly-escape: ESCAPE: bkF (threat left)
+fly-escape: escape trigger ignored: already 6 escapes in the last minute
+fly-escape: ESCAPE: bkF (threat ahead)
+fly-escape: escape trigger ignored: already 6 escapes in the last minute
+fly-escape: ESCAPE: bkF (threat right)
+fly-escape: escape trigger ignored: already 6 escapes in the last minute
+fly-escape: ESCAPE: bkF (threat left)
+fly-escape: ESCAPE: bkF (threat ahead)
+fly-escape: ESCAPE: bkF (threat left)
+fly-escape: ESCAPE: bkF (threat right)
+sensor samples: 10907  |  calibrated: left 3398 +- 28, right 3438 +- 25
+escapes: 16 (ignored triggers: 3), events: 30
+  model       triggers  false  events  missed dt vs connectome
+  connectome        19      0      19      11                -
+  rewired           14      0      14      16            +4 ms
+  random             0      0       0      30                -
+  prox              17      0      17      13           +20 ms
+  looming           25      0      25       5           -24 ms
+ground truth: 38 approaches, 15 threats, 23 non-threats
+  model          caught  false esc  react ms  side ok  dist cm  spont
+  connectome *     15/15       4/23        49    12/12     14.1      0
+  rewired         12/15       2/23        51      7/7     13.8      0
+  random           0/15       0/23         -        -        -      0
+  prox            12/15       5/23        66    11/11     11.5      0
+  looming         15/15      10/23        25    17/17     16.4      0
+  * = driver (moves the dog). React: from the hand entering the sensor's range to the trigger. Side: over approaches from the left or right. Dist: hand to sensor at the trigger on threats. Spont: triggers with no approach running.
+session log: runs/escape-20261205-122604-1

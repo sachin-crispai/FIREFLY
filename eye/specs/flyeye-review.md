@@ -1,0 +1,2 @@
+Review flyeye.py for a hackathon entry. Rule: fruit-fly connectome must shape the model; compare to a standard baseline.
+Check: (1) is the connectome actually what constrains the recurrent weights (index_put on tar,src; fixed signs & spatial profiles; only gains learned)? (2) any bug in hex->square mapping, normalisation, or the rewired control (is it a fair same-size control)? (3) numerical stability of the leaky dynamics (20 frames x 2 substeps, relu) — risk of blow-up? (4) is TinyCNN a fair standard baseline? Give concrete, short fixes only. VERDICT: SHIP or FIX.

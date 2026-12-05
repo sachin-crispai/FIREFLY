@@ -1,0 +1,1 @@
+{"drive": -0.41, "app": 0.52, "av": 0.93, "decision": "avoid", "acted": null, "streak": 1350, "armed": false, "pos": 0, "busy": false, "step_s": 0.5, "home": false, "axis": false, "dog": "dry run", "dog_port": "/dev/cu.usbmodem2114101", "bg": 138, "shots": {"pizza": 12, "orange": 12, "cheese": 12}, "at": "15:40:27"}

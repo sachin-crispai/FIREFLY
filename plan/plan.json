@@ -1,0 +1,101 @@
+{
+ "title": "Swatter Dodge: does fly wiring survive the real world?",
+ "pitch": "Neuraffica's Flit beat shuffled wiring in simulation, at one timing. We give it legs and real hands: a Bittle X escape controller wired from the MaleCNS connectome vs degree-preserving shuffles, random wiring, a threshold rule and a looming detector, at 3 approach speeds, plus a shuffle-fraction curve. Full statement: docs/PROBLEM_STATEMENT.md",
+ "deadline": "2026-12-05T16:00:00-08:00",
+ "decision": "PROPOSED 12:35: problem statement drafted (docs/PROBLEM_STATEMENT.md); operator to confirm",
+ "blocker": "Dog re-plugged: new port /dev/cu.usbmodem2101 but the board does NOT answer. Switch the battery ON (long-press) \u2014 or if this is a different board/cable, plug the dog back in. Plan B bridge (webcam \u2192 dog) is written and waits for the dog.",
+ "rules": [
+  "The brain has to matter \u2014 fly wiring shapes the model",
+  "Compare against a standard baseline, show numbers",
+  "Run it on a device"
+ ],
+ "submit": {
+  "form": "https://docs.google.com/forms/d/e/1FAIpQLScthdiByerBH4vGhpZvsFuWlICsIuOzUNQYHP1QGn4wndHvCg/viewform",
+  "fields": "Email \u00b7 Team name \u00b7 Project title \u00b7 YouTube link (3 min) \u00b7 Code link \u00b7 Starter-kit PR # \u00b7 Team members",
+  "kit": "https://github.com/Neuraffica/flybrain"
+ },
+ "steps": [
+  {
+   "t": "12:20",
+   "s": "done",
+   "x": "Read the screens: rules, submission poster, Neuraffica handouts (Flit), hardware. Starter kit runs in sim (results/sim-seed1.txt)"
+  },
+  {
+   "t": "12:35",
+   "s": "done",
+   "x": "Problem statement: does fly wiring beat shuffled wiring on a real robot?"
+  },
+  {
+   "t": "13:00",
+   "s": "block",
+   "x": "USB port present but dog silent \u26d4 \u00b7 IR sensor \u26d4 \u00b7 Plan B (camera) ready: eye page :8810 + bridge/eye_bridge.py"
+  },
+  {
+   "t": "13:00",
+   "s": "todo",
+   "x": "Sensor on the dog, watch-only logging, left/right calibrated"
+  },
+  {
+   "t": "13:45",
+   "s": "todo",
+   "x": "30 real approaches \u00d7 3 speeds recorded; all 5 models scored on the same recording"
+  },
+  {
+   "t": "14:30",
+   "s": "todo",
+   "x": "Shuffle sweep 0/25/50/100 % \u00d7 20 \u2192 table + chart"
+  },
+  {
+   "t": "15:00",
+   "s": "todo",
+   "x": "Live escapes, connectome driving the dog (video shot)"
+  },
+  {
+   "t": "15:30",
+   "s": "todo",
+   "x": "3-min video \u2192 unlisted YouTube"
+  },
+  {
+   "t": "15:45",
+   "s": "todo",
+   "x": "Submit the form (code link + starter-kit PR #)"
+  }
+ ],
+ "fallback": "Plan B (no IR sensor): the Mac webcam \u2192 session-82 FlyEye (connectome optic lobe) \u2192 escape.json \u2192 the dog walks back over USB. Early eye numbers (100 training clips): real connectome 91% vs rewired 76\u201382% vs same-size CNN 51\u201355%. Plan C: simulator table + a short clip of the real dog.",
+ "sim": "http://127.0.0.1:8766/",
+ "results": {
+  "source": "simulator, 3 random seeds x 300 s",
+  "rows": [
+   {
+    "model": "connectome",
+    "caught": "34/34",
+    "false": "7/44",
+    "react_ms": 55
+   },
+   {
+    "model": "rewired",
+    "caught": "23/34",
+    "false": "4/44",
+    "react_ms": 64
+   },
+   {
+    "model": "random",
+    "caught": "0/34",
+    "false": "0/44",
+    "react_ms": null
+   },
+   {
+    "model": "prox",
+    "caught": "21/34",
+    "false": "9/44",
+    "react_ms": 75
+   },
+   {
+    "model": "looming",
+    "caught": "34/34",
+    "false": "14/44",
+    "react_ms": 24
+   }
+  ]
+ }
+}

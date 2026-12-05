@@ -1,0 +1,56 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FIREFLY Red Book — get the dog working</title><link rel="stylesheet" href="/brand.css"><script src="/planes.js" defer></script>
+<style>body{margin:0;background:var(--bg);color:var(--ink);font:24px/1.5 var(--sans)}.w{max-width:1050px;margin:0 auto;padding:26px}
+h1{font-size:46px;margin:0 0 6px}h2{font-size:30px;margin:38px 0 8px;color:var(--accent)}.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 22px;margin:10px 0}
+ol li{margin:8px 0}svg{width:100%;height:auto;background:#0d1117;border-radius:14px}code{font:20px var(--mono)}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+@media print{body{font-size:14px}h1{font-size:26px}h2{font-size:18px}}</style></head><body><div class="w">
+<h1>🔴 Red Book — get the dog working</h1><div style="color:var(--muted)">FIREFLY · Swatter Dodge · <a href="/plan/">← live plan</a></div>
+
+<h2>1 · Where the IR sensor plugs in</h2>
+<svg viewBox="0 0 900 380" font-family="Menlo,monospace">
+ <rect x="60" y="40" width="780" height="210" rx="18" fill="#1f2937" stroke="#9ca3af" stroke-width="3"/>
+ <text x="450" y="80" fill="#9ca3af" font-size="22" text-anchor="middle">BiBoard (main board) — look from above, head pointing UP ↑</text>
+ <g font-size="24" text-anchor="middle">
+  <rect x="100" y="120" width="150" height="90" rx="10" fill="#374151"/><text x="175" y="175" fill="#d1d5db">UART</text>
+  <rect x="280" y="120" width="150" height="90" rx="10" fill="#374151"/><text x="355" y="175" fill="#d1d5db">I2C</text>
+  <rect x="460" y="120" width="150" height="90" rx="10" fill="#16a34a" stroke="#4ade80" stroke-width="5"/><text x="535" y="165" fill="#fff" font-weight="bold">39 / 36</text><text x="535" y="195" fill="#fff" font-size="18">USE THIS</text>
+  <rect x="640" y="120" width="150" height="90" rx="10" fill="#374151"/><text x="715" y="175" fill="#d1d5db">35 / 34</text>
+ </g>
+ <text x="100" y="105" fill="#9ca3af" font-size="18">dog's LEFT</text><text x="790" y="105" fill="#9ca3af" font-size="18" text-anchor="end">dog's RIGHT</text>
+ <path d="M535 210 C535 290 450 300 380 330" stroke="#facc15" stroke-width="6" fill="none"/>
+ <rect x="200" y="315" width="200" height="40" rx="20" fill="#e5e7eb"/><circle cx="245" cy="335" r="12" fill="#111"/><circle cx="355" cy="335" r="12" fill="#111"/>
+ <text x="420" y="342" fill="#facc15" font-size="20">double IR sensor ("bone", two eyes) → head, facing forward</text>
+</svg>
+<div class="box"><ol><li><b>Battery OFF</b> before plugging (hold battery button until lights go out).</li>
+<li>Grove cable: one end into the sensor, other end into the <b>3rd socket = 39/36</b>. It only fits one way — don't force.</li>
+<li>Strap the sensor across the top of the yellow head, eyes forward, slightly up. Nothing in front of it.</li>
+<li>Battery <b>ON</b> (long-press). The live plan page turns the IR line ✅ within ~30 s (it reads ~3400 at rest).</li></ol></div>
+
+<h2>2 · Floor setup</h2>
+<svg viewBox="0 0 900 220" font-family="Menlo,monospace">
+ <rect x="40" y="150" width="820" height="8" fill="#6b7280"/>
+ <rect x="560" y="95" width="120" height="50" rx="10" fill="#facc15"/><text x="620" y="128" text-anchor="middle" font-size="20">DOG →</text>
+ <path d="M540 120 L180 120" stroke="#60a5fa" stroke-width="4" stroke-dasharray="10 8" marker-end="url(#a)"/>
+ <defs><marker id="a" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#60a5fa"/></marker></defs>
+ <text x="360" y="105" fill="#60a5fa" font-size="20" text-anchor="middle">walks BACK ~1 m — keep clear</text>
+ <text x="790" y="110" font-size="44">✋</text><text x="790" y="190" fill="#9ca3af" font-size="18" text-anchor="middle">hand swoops in</text>
+</svg>
+<div class="box">Matte floor (it slips on polished). Keep hands away for the first 2 s (resting level). USB cable needs slack.</div>
+
+<h2>3 · Symptom → fix</h2>
+<div class="box"><table><tr><th>Plan page shows</th><th>Do this</th></tr>
+<tr><td>Dog on USB ⛔</td><td>Use a <b>data</b> USB-C cable (not charge-only); try another Mac port; dog switched on.</td></tr>
+<tr><td>Battery ⛔ "Low power"</td><td>Long-press battery button; if still low swap/charge battery. Servos won't move below ~7 V.</td></tr>
+<tr><td>IR ⛔ pins read 0–200</td><td>Sensor not in socket 39/36, loose, or socket 35/34 used. Re-seat per §1.</td></tr>
+<tr><td>IR reads low only sometimes</td><td>Something in front of the eyes at start, or a bright lamp shining in. Recalibrate.</td></tr>
+<tr><td>Dog escapes the wrong way</td><td>Run the side check: hand ~10 cm on the dog's LEFT for 2 s.</td></tr>
+<tr><td>Twitchy / falls</td><td>Battery weak or floor slippery. Put on rubber mat.</td></tr></table></div>
+
+<h2>4 · Run order (Claude drives this)</h2>
+<div class="box"><ol><li>Watch-only: <code>fly-escape --port … --mode observe</code> — dog still, all 5 models scored.</li>
+<li>Calibrate sides.</li><li>Escapes ON: <code>--i-have-space</code> — 20–30 swoops + slow passes.</li>
+<li>Results table → video → submit by 16:00.</li></ol></div>
+<h2>5 · No sensor at all? (plan B)</h2>
+<div class="box">Simulator numbers are already done (on the plan page). Record the dog doing a scripted escape over USB + the simulator view → still a valid 3-min video.</div>
+</div></body></html>

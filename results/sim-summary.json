@@ -1,0 +1,35 @@
+{
+ "source": "simulator, 3 random seeds x 300 s",
+ "rows": [
+  {
+   "model": "connectome",
+   "caught": "34/34",
+   "false": "7/44",
+   "react_ms": 55
+  },
+  {
+   "model": "rewired",
+   "caught": "23/34",
+   "false": "4/44",
+   "react_ms": 64
+  },
+  {
+   "model": "random",
+   "caught": "0/34",
+   "false": "0/44",
+   "react_ms": null
+  },
+  {
+   "model": "prox",
+   "caught": "21/34",
+   "false": "9/44",
+   "react_ms": 75
+  },
+  {
+   "model": "looming",
+   "caught": "34/34",
+   "false": "14/44",
+   "react_ms": 24
+  }
+ ]
+}

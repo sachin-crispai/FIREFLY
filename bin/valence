@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# valence — live pizza/orange mushroom-body trainer that drives the dog (mb/live.py on :8811).
+#   valence up [--move]   start (dry run unless --move) and open it in the Display Panel browser (right half)
+#   valence down          stop (dog goes to rest, results/.busy released)
+set -euo pipefail
+ROOT="$(cd -P "$(dirname "$0")/.." && pwd)"; UBER="$(cd "$ROOT/../XXX-XX-CRISPAI-UBER" && pwd)"
+PORT="${VALENCE_PORT:-8811}"; URL="http://127.0.0.1:$PORT/"; LOG="/tmp/firefly-valence.log"
+case "${1:-up}" in
+  up) shift || true
+      curl -sf -o /dev/null -m 2 "$URL" || { nohup "$ROOT/flybrain/.venv/bin/python" "$ROOT/mb/live.py" --port "$PORT" "$@" >"$LOG" 2>&1 &
+        for _ in $(seq 1 25); do curl -sf -o /dev/null -m 1 "$URL" && break; sleep 0.2; done; }
+      "$UBER/local-tools/bin/webview" --focus "$URL" >/dev/null
+      "$UBER/local-tools/bin/grid-place" E:X "$("$UBER/local-tools/bin/display-browser")" >/dev/null 2>&1 || true
+      echo "valence: $URL  (log $LOG)" ;;
+  down) pkill -f "[m]b/live.py" && echo "valence: stopped" || echo "valence: not running" ;;
+  *) sed -n 2,4p "$0" ;;
+esac

@@ -1,0 +1,105 @@
+{
+ "updated": "15:39",
+ "deadline": "2026-12-05T16:00:00-08:00",
+ "working": [
+  [
+   "Dashboard + video docket",
+   ":8809",
+   "/"
+  ],
+  [
+   "FlyEye — fly optic lobe, fed by the dog camera",
+   ":8810",
+   "http://127.0.0.1:8810/"
+  ],
+  [
+   "Pizza / orange trainer — trained from your video",
+   ":8811",
+   "http://127.0.0.1:8811/"
+  ],
+  [
+   "Dog over Bluetooth — Bittle61_SSP (no cable)",
+   "dogd --ble",
+   ""
+  ],
+  [
+   "Dog camera (XIAO) over Bluetooth",
+   "~13 fps",
+   ""
+  ]
+ ],
+ "results": [
+  [
+   "FlyEye threat detection",
+   "fly wiring 91% · shuffled 76–82% · CNN 51–55%",
+   "strongest ‘the brain matters’ number"
+  ],
+  [
+   "Your training video (held-out re-shows)",
+   "🍕 approach 70% · 🍊 avoid 66% · 🥤 sit 93%",
+   "wrong-way ≤ 3% of frames; dog needs 4 frames in a row"
+  ],
+  [
+   "Simulator (kit)",
+   "connectome 34/34 threats · random 0/34",
+   "3 seeds × 300 s"
+  ],
+  [
+   "Few-shot benchmark (synthetic)",
+   "fly 0.49 vs logistic 0.73 at 5 shots",
+   "honest: fly wins on one-shot learning rule, not raw accuracy"
+  ]
+ ],
+ "gaps": [
+  [
+   "block",
+   "Dog has not yet moved from the brain (all decisions dry run)"
+  ],
+  [
+   "block",
+   "Demo video for the submission not recorded"
+  ],
+  [
+   "block",
+   "Nothing committed / pushed — the form needs a code link"
+  ],
+  [
+   "warn",
+   "Original plan (30 hand approaches, shuffle sweep) dropped for the camera demos"
+  ],
+  [
+   "warn",
+   "IR sensor still reads absent — not needed on the camera path"
+  ],
+  [
+   "warn",
+   "Starter-kit PR # for the form not made"
+  ]
+ ],
+ "next": [
+  [
+   "now",
+   "You",
+   "Point the dog camera down at the pen (it sees only black right now) until the page says ‘camera sees Boots: yes’.",
+   "todo"
+  ],
+  [
+   "now",
+   "You",
+   "Boots on the BOOTS mat → 🎯 Set home · Dog moves ON · one 🐶 Happy (learns forward on camera) · ↩ Home.",
+   "todo"
+  ],
+  [
+   "15:45",
+   "Claude",
+   "Commit + push code (needs your OK)",
+   "ask"
+  ],
+  [
+   "15:50",
+   "You",
+   "Submit the form: team CRISPAI Boots · YouTube · code link · kit PR.",
+   "todo"
+  ]
+ ]
+}

@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# firefly — FIREFLY's own server (planes + video docket upload) and its views in the Display Panel browser.
+#   firefly up        start the server if down, open DISPLAY / CONTROL / docket (right half)
+#   firefly docket    open just the video docket
+#   firefly dog       start dogd (sole owner of the Bittle, exclusive port lock) and open its control panel
+#   firefly down      stop the server (and dogd)
+#   firefly add <file|dir> … [--note T] [--tag T]   file videos from the terminal · firefly list
+set -euo pipefail
+ROOT="$(cd -P "$(dirname "$0")/.." && pwd)"
+UBER="$(cd "$ROOT/../XXX-XX-CRISPAI-UBER" && pwd)"
+PORT="${FIREFLY_PORT:-8809}"; URL="http://127.0.0.1:$PORT"
+PY="$UBER/euclid/bin/python3"; [ -x "$PY" ] || PY="$(command -v python3)"
+D="$ROOT/local-tools/docket/docket.py"; LOG="/tmp/firefly-$PORT.log"
+alive() { curl -sf -o /dev/null -m 2 "$URL/control"; }
+start() {
+  alive && return 0
+  nohup "$PY" -I "$D" serve "$PORT" >"$LOG" 2>&1 &
+  for _ in $(seq 1 25); do alive && return 0; sleep 0.2; done
+  echo "firefly: server failed — see $LOG" >&2; tail -5 "$LOG" >&2; exit 1
+}
+show() { for u in "$@"; do "$UBER/local-tools/bin/webview" --focus "$u" >/dev/null; done
+         "$UBER/local-tools/bin/grid-place" E:X "$("$UBER/local-tools/bin/display-browser")" >/dev/null 2>&1 || true; }
+case "${1:-up}" in
+  up)     start; show "$URL/" "$URL/control" "$URL/docket/"; echo "firefly: $URL/  ·  $URL/control  ·  docket $URL/docket/" ;;
+  dog)    DP=8812; if ! curl -sf -o /dev/null -m 2 "http://127.0.0.1:$DP/api/state"; then
+            pkill -f "[e]ye_bridge.py" || true
+            (cd "$ROOT/flybrain" && unset VIRTUAL_ENV && nohup uv run python "$ROOT/dog/dogd.py" --http $DP >/tmp/dogd.log 2>&1 &)
+            for _ in $(seq 1 60); do curl -sf -o /dev/null -m 1 "http://127.0.0.1:$DP/api/state" && break; sleep 0.5; done; fi
+          show "http://127.0.0.1:$DP/#k=$(cat "$ROOT/dog/.owner-key")"; echo "firefly: dog panel http://127.0.0.1:$DP/ (owner key opened in the display browser)" ;;
+  docket) start; show "$URL/docket/"; echo "firefly: docket $URL/docket/" ;;
+  down)   pkill -f "[d]ogd.py" && echo "firefly: dogd stopped (dog rested)"
+          pkill -f "[d]ocket.py serve $PORT" && echo "firefly: stopped" || echo "firefly: not running" ;;
+  add|list) shift_cmd="$1"; shift; exec "$PY" -I "$D" "$shift_cmd" "$@" ;;
+  *) sed -n 2,6p "$0" ;;
+esac

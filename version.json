@@ -1,14 +1,193 @@
 {
-  "_rule": "Golden Rules §9 + §11. Append-only: new revisions go on TOP, nothing is ever edited or removed. STATUS.html reads this at load time and shows the current rev in its header — never type a revision number into the markup.",
+  "_rule": "Golden Rules \u00a79 + \u00a711. Append-only: new revisions go on TOP, nothing is ever edited or removed. STATUS.html reads this at load time and shows the current rev in its header \u2014 never type a revision number into the markup.",
   "project": "FIREFLY",
-  "version": 1,
+  "version": 13,
   "updated": "2026-12-05",
   "history": [
+    {
+      "rev": 13,
+      "date": "2026-12-05",
+      "title": "Boots' home: camera homing to the CRISPAI\u00b7BOOTS mat; punish = jump \u2018no!\u2019; position pad",
+      "changes": [
+        "mb/live.py: yellow-body tracking on the overhead XIAO camera; Set home records it; forward axis learned from walks; \u21a9 Home is closed-loop on the camera (falls back to step counting)",
+        "punish = refuse gesture then back away; nudge \u2b06\u2b07 \u22481 inch, \u27f2\u27f3 small turns",
+        "display page: Position pad + Behaviour set"
+      ],
+      "files": [
+        "mb/live.py",
+        "plan/progress.html"
+      ]
+    },
+    {
+      "rev": 12,
+      "date": "2026-12-05",
+      "title": "Dog behaviours: happy (2 fwd + dance) \u00b7 neutral (sit) \u00b7 punish (3 back), \u00b14 steps from centre",
+      "changes": [
+        "mb/live.py: position track, centre/set-centre, /do manual commands, floor vs object (floor = do nothing), brain saved to mb/out/brain.json",
+        "plan/progress.html: Command-the-dog buttons + \u22124\u2026+4 track; Teach buttons separated"
+      ],
+      "files": [
+        "mb/live.py",
+        "plan/progress.html"
+      ]
+    },
+    {
+      "rev": 11,
+      "date": "2026-12-05",
+      "title": "Wireless dog: dogd --ble Bittle61_SSP; display-plane trainer controls",
+      "changes": [
+        "dog/dogd.py --ble NAME (Bluetooth transport, same keyed API); our dog = Bittle61_SSP (Bittle X B10_250717), 7.4 V",
+        "mb/live.py routes moves through dogd; /dog status; CORS for :8809",
+        "plan/progress.html: big trainer buttons + live dog status"
+      ],
+      "files": [
+        "dog/dogd.py",
+        "mb/live.py",
+        "plan/progress.html",
+        "plan/progress.json"
+      ]
+    },
+    {
+      "rev": 10,
+      "date": "2026-12-05",
+      "title": "Dog camera (XIAO, Bluetooth) inside FlyEye",
+      "changes": [
+        "Film off: XIAO-Sense BLE camera verified streaming a real scene, ~10-12 fps",
+        "eye/demo.py: camera dropdown gains '\ud83d\udc36 Dog camera (XIAO, Bluetooth)' + GET /state; mb/xiao_cam.py feeds FlyEye (24x24 gray, mirrored) as well as the valence brain"
+      ],
+      "files": [
+        "eye/demo.py",
+        "mb/xiao_cam.py"
+      ]
+    },
+    {
+      "rev": 9,
+      "date": "2026-12-05",
+      "title": "Trained from the operator's video + the dog's own camera live",
+      "changes": [
+        "mb/train_video.py labels IMG_8541.mov by second (pizza=reward, orange=punish, cup=neutral/sit); held-out re-shows: pizza approach 70%, orange avoid 66%, cup sits 93% (cup untrained: pizza 87% / orange 68% but cup approaches 82%)",
+        "mb/live.py starts pre-trained from the video (12 shots/class + floor background); 'Train from video' button; /state + /xiao.jpg dog-camera preview",
+        "mb/xiao_cam.py: XIAO-Sense BLE camera (OV3660, preloaded firmware) decoded \u2014 write 0xFF to 19b10003, JPEG 160x120 on 19b10001 at ~11.5 fps \u2192 brain"
+      ],
+      "files": [
+        "mb/train_video.py",
+        "mb/live.py",
+        "mb/xiao_cam.py"
+      ]
+    },
+    {
+      "rev": 8,
+      "date": "2026-12-05",
+      "title": "Background learned from the floor video",
+      "changes": [
+        "mb/live.py learns the background at start from docket/videos/IMG_8540.MOV (operator's striped-carpet floor, moving camera; 106 frames at 4 fps, centre crop below the selfie PiP) + 'Background from floor video' button",
+        "PN rates clipped at \u00b12\u03c3 and threshold 0.10: on held-out floor frames with pasted test objects, floor 0% moves; pizza \u2192 approach 87\u201398%, orange \u2192 avoid 72\u201373%, never the wrong way"
+      ],
+      "files": [
+        "mb/live.py"
+      ]
+    },
+    {
+      "rev": 8,
+      "date": "2026-12-05",
+      "title": "Dog control panel \u2014 dogd owns the Bittle exclusively",
+      "changes": [
+        "dog/dogd.py (:8812, bin/firefly dog): one process holds the serial port with TIOCEXCL; commands need the owner key (dog/.owner-key, 600); others see read-only",
+        "dog/panel.html: STOP, attitude (compass/horizon/history), leg-pose side view, drive pad + keys, postures/tricks/risky, 11 joint sliders, FlyEye camera + eye\u2192dog reflex, raw console, serial/link",
+        "eye/demo.py: camera picker (MacBook / phone Continuity Camera / USB); dogwatch: IR socket check dropped, picks the dog's port"
+      ]
+    },
+    {
+      "rev": 7,
+      "date": "2026-12-05",
+      "title": "Valence live: \ud83c\udf55 approach \u00b7 \ud83c\udf4a avoid, trained from the camera",
+      "changes": [
+        "mb/live.py (:8811, bin/valence): camera \u2192 64 PNs \u2192 2000 KCs (top-5% APL) \u2192 MBON approach/avoid; one-shot dopamine training buttons (\ud83c\udf55 reward, \ud83c\udf4a punish, \ud83e\uddc0 neutral), learn-background; dog walks toward (wkF) / backs away (bkF) on a 4-frame stable decision, dry run until armed; holds results/.busy so dogwatch stays off the port",
+        "mb/valence3.py (classroom student qwen3-coder, numpy baseline patch): offline 3-class few-shot benchmark; synthetic-only so far \u2014 fly approach/avoid 61\u219270% (1\u21925 shots), 3-class 0.46\u20130.49 vs softmax 0.50\u20130.73"
+      ],
+      "files": [
+        "mb/live.py",
+        "bin/valence",
+        "mb/valence3.py",
+        "mb/specs/valence3.md"
+      ]
+    },
+    {
+      "rev": 6,
+      "date": "2026-12-05",
+      "title": "Plan B bridge: webcam fly-eye \u2192 dog",
+      "changes": [
+        "bridge/eye_bridge.py polls eye/out/escape.json (session 82 FlyEye, :8810) and sends the dog a walk-back over USB; dry-run unless --move; logs results/eye-bridge.jsonl",
+        "Plan page fallback = camera Plan B with early eye numbers (91% vs rewired 76\u201382% vs CNN 51\u201355%)"
+      ],
+      "files": [
+        "bridge/eye_bridge.py"
+      ]
+    },
+    {
+      "rev": 5,
+      "date": "2026-12-05",
+      "title": "Live dog checks + Red Book",
+      "changes": [
+        "bin/dogwatch probes the dog every ~20 s (USB, battery, IR sensor) \u2192 live checklist on the plan page",
+        "plan/redbook.html \u2014 socket diagram, floor setup, symptom\u2192fix table, run order, plan B"
+      ],
+      "files": [
+        "bin/dogwatch",
+        "plan/redbook.html",
+        "plan/checks.json"
+      ]
+    },
+    {
+      "rev": 4,
+      "date": "2026-12-05",
+      "title": "Kit installed, simulator running, first numbers",
+      "changes": [
+        "flybrain kit installed (uv sync); fly-escape simulator live on :8766",
+        "Simulated benchmark, 3 seeds \u00d7 300 s: connectome caught 34/34 threats, 7/44 false; rewired 23/34; random 0/34; distance cutoff 21/34 (9 false); approach-speed cutoff 34/34 but 14/44 false",
+        "Plan: decision GO; results table on the plan page"
+      ],
+      "files": [
+        "results/",
+        "plan/plan.json"
+      ]
+    },
+    {
+      "rev": 3,
+      "date": "2026-12-05",
+      "title": "Hackathon plan on the display plane",
+      "changes": [
+        "plan/ \u2014 large-font live plan: Swatter Dodge, countdown to 16:00, timeline with status, blocker, rules, submission",
+        "Display plane / now opens the plan; driven by plan/plan.json (auto-refresh 15 s)",
+        "Starter kit cloned to flybrain/ (gitignored); QR codes decoded"
+      ],
+      "files": [
+        "plan/index.html",
+        "plan/plan.json"
+      ]
+    },
+    {
+      "rev": 2,
+      "date": "2026-12-05",
+      "title": "Video Docket",
+      "changes": [
+        "docket/ \u2014 drag-and-drop upload page storing every video locally (sha256 dedupe, poster frames, ffprobe length/codec)",
+        "bin/firefly up|docket|add|list \u2014 own server on 8809 (planes + upload endpoint); docket counts on the CONTROL plane",
+        "videos/thumbs gitignored; manifest docket/docket.json tracked"
+      ],
+      "files": [
+        "docket/index.html",
+        "local-tools/docket/docket.py",
+        "bin/firefly"
+      ]
+    },
     {
       "rev": 1,
       "date": "2026-12-05",
       "title": "Project scaffolded",
-      "changes": ["Scaffolded from the CRISPAI template"],
+      "changes": [
+        "Scaffolded from the CRISPAI template"
+      ],
       "files": []
     }
   ]

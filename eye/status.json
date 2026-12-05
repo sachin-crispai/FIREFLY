@@ -1,0 +1,276 @@
+{
+ "title": "FlyEye \u2014 connectome optic lobe vs CNN",
+ "deadline": "2026-12-05T16:00:00-08:00",
+ "now": {
+  "t": "13:57",
+  "x": "Final N=100 runs (3 seeds \u00d7 FlyEye/rewired), then OOD + report",
+  "who": "principal"
+ },
+ "steps": [
+  {
+   "id": "connectome",
+   "s": "done",
+   "x": "Real wiring loaded: FIB-25/19 optic lobe, 65 cell types, 605 signed edges (flyvis, Lappalainen 2024)",
+   "t": "12:32"
+  },
+  {
+   "id": "env",
+   "s": "done",
+   "x": "arm64 HW-ACCEL env: torch 2.15 (MPS) + onnxruntime CoreML",
+   "t": "12:32"
+  },
+  {
+   "id": "stim",
+   "s": "done",
+   "x": "Stimuli: student wrote stimuli.py; principal fixed 4 bugs (loom radius never grew, jitter drift, flicker, recede label)",
+   "t": "12:33"
+  },
+  {
+   "id": "model",
+   "s": "done",
+   "x": "flyeye.py: 65 cell types, 605 connectome edges as fixed signed kernels; learned = 605 gains + 130 cell params + readout = 2,372 params",
+   "t": "12:34"
+  },
+  {
+   "id": "baseline",
+   "s": "done",
+   "x": "Baselines: TinyCNN 3-D conv (2,416 params \u2248 FlyEye 2,372) + rewired connectome (same edges/signs/counts, sources shuffled)",
+   "t": "12:34"
+  },
+  {
+   "id": "train",
+   "s": "run",
+   "x": "Seed 0 full data: flyeye+rewired 4 epochs, cnn 12 epochs (gives baseline 3x the training)",
+   "t": "12:39"
+  },
+  {
+   "id": "review",
+   "s": "done",
+   "x": "Teachers: Codex caught rewired-duplicate bug (fixed); Gemini red-team \u2192 thesis narrowed to sample-efficiency + OOD, equal 40-epoch budget for all models in the sweep",
+   "t": "13:02"
+  },
+  {
+   "id": "device",
+   "s": "run",
+   "x": "ONNX export OK (max diff 5e-6). 1 CPU core: FlyEye 81 ms per 20-frame clip (~4 ms/frame, real-time); CNN 0.4 ms. Live demo 1.2 ms/frame (4 threads)",
+   "t": "13:23"
+  },
+  {
+   "id": "ship",
+   "s": "todo",
+   "x": "Summary \u2192 plan page (by 14:45)",
+   "t": "12:32"
+  },
+  {
+   "id": "lowdata",
+   "s": "run",
+   "x": "Data-efficiency sweep running (N=100/300/1000 \u00d7 3 seeds \u00d7 3 models)",
+   "t": "12:40"
+  },
+  {
+   "id": "ood",
+   "s": "todo",
+   "x": "Out-of-distribution: bright looms (never seen), 3x noise, small/far looms",
+   "t": "12:39"
+  }
+ ],
+ "feed": [
+  {
+   "t": "13:57",
+   "who": "principal",
+   "x": "Final N=100 runs (3 seeds \u00d7 FlyEye/rewired), then OOD + report"
+  },
+  {
+   "t": "13:57",
+   "who": "principal",
+   "x": "Root cause of the failed seed: network started SILENT (bias 0 \u2192 relu \u2248 0, no gradient). Fix: resting bias 0.5 for every cell type (graded neurons rest above zero) \u2014 applied to FlyEye AND rewired. Final N=100 runs launched"
+  },
+  {
+   "t": "13:44",
+   "who": "principal",
+   "x": "GPU hang (Metal waitUntilCompleted) after over-subscription \u2192 killed + relaunched the 6 N=100 runs"
+  },
+  {
+   "t": "13:44",
+   "who": "principal",
+   "x": "Finishing N=100 reruns (3 seeds \u00d7 FlyEye/rewired, lr 1e-2)"
+  },
+  {
+   "t": "13:44",
+   "who": "principal",
+   "x": "GPU over-subscribed (13 jobs) \u2192 dropped N=300 connectome runs; N=100 \u00d7 3 seeds is the headline"
+  },
+  {
+   "t": "13:21",
+   "who": "principal",
+   "x": "OOD: far/small looms \u2014 FlyEye 95.3% vs CNN 74.5% (full data). Bright looms: ALL models ~48% (none trained on them; real flies' escape is also driven by dark looms)"
+  },
+  {
+   "t": "13:21",
+   "who": "principal",
+   "x": "Re-running N=100: 3 seeds \u00d7 flyeye/rewired @ lr 1e-2 + CNN lr check"
+  },
+  {
+   "t": "13:21",
+   "who": "principal",
+   "x": "Teacher warning came true: FlyEye seed 2 (N=100) diverged at lr 2e-2 (stuck at chance). Re-running ALL connectome N=100 seeds at lr 1e-2; CNN also given lr 1e-2 as a 2nd chance (best CNN lr reported)"
+  },
+  {
+   "t": "13:12",
+   "who": "principal",
+   "x": "queued \u2192 running rewired-s1-n300"
+  },
+  {
+   "t": "13:11",
+   "who": "principal",
+   "x": "queued \u2192 running flyeye-s1-n300"
+  },
+  {
+   "t": "13:11",
+   "who": "principal",
+   "x": "Live camera demo up (:8810). Running OOD tests on all checkpoints"
+  },
+  {
+   "t": "13:11",
+   "who": "principal",
+   "x": "Full data seed 0: FlyEye 99.3% (CNN 98.4%) \u2014 parity at full data, as expected"
+  },
+  {
+   "t": "13:10",
+   "who": "principal",
+   "x": "queued \u2192 running cnn-s2-n300"
+  },
+  {
+   "t": "13:10",
+   "who": "principal",
+   "x": "queued \u2192 running cnn-s1-n300"
+  },
+  {
+   "t": "13:07",
+   "who": "principal",
+   "x": "queued \u2192 running rewired-s0-n300"
+  },
+  {
+   "t": "13:04",
+   "who": "principal",
+   "x": "queued \u2192 running flyeye-s0-n300"
+  },
+  {
+   "t": "13:03",
+   "who": "principal",
+   "x": "queued \u2192 running rewired-s2-n100"
+  },
+  {
+   "t": "13:02",
+   "who": "principal",
+   "x": "queued \u2192 running flyeye-s2-n100"
+  },
+  {
+   "t": "13:02",
+   "who": "principal",
+   "x": "Dropped full-data rewired run (GPU contention); full-data result = all three ~97\u201399%, not the claim"
+  },
+  {
+   "t": "13:02",
+   "who": "teacher-gemini",
+   "x": "Gemini verdict on early design: UNFAIR (asymmetric epochs, no FlyEye OOD yet) \u2192 acted: equal budgets in sweep, OOD for all checkpoints"
+  },
+  {
+   "t": "12:53",
+   "who": "principal",
+   "x": "queued \u2192 running rewired-s1-n100"
+  },
+  {
+   "t": "12:52",
+   "who": "principal",
+   "x": "queued \u2192 running flyeye-s1-n100"
+  },
+  {
+   "t": "12:52",
+   "who": "principal",
+   "x": "queued \u2192 running cnn-s0-n300"
+  },
+  {
+   "t": "12:52",
+   "who": "principal",
+   "x": "N=100 clips, seed 0 (in progress): FlyEye 88.8% \u00b7 rewired 67% \u00b7 CNN 55%"
+  },
+  {
+   "t": "12:52",
+   "who": "teacher-gemini",
+   "x": "Teacher Gemini: attack the claim (fairness review of the experiment design)"
+  },
+  {
+   "t": "12:51",
+   "who": "principal",
+   "x": "queued \u2192 running cnn-s2-n100"
+  },
+  {
+   "t": "12:51",
+   "who": "principal",
+   "x": "queued \u2192 running cnn-s1-n100"
+  },
+  {
+   "t": "12:39",
+   "who": "principal",
+   "x": "FlyEye hits 97.4% after ONE epoch (CNN: 79% after one) \u2014 the wiring is a strong prior"
+  },
+  {
+   "t": "12:37",
+   "who": "teacher-codex",
+   "x": "Codex teacher caught a real bug in the rewired control \u2014 fixed, rewired run restarted"
+  },
+  {
+   "t": "12:36",
+   "who": "principal",
+   "x": "Principal added FlyEyeStream (frame-by-frame live inference) for the webcam demo"
+  },
+  {
+   "t": "12:36",
+   "who": "student",
+   "x": "Student (qwen3-coder, local) writing export_bench.py: ONNX \u2192 CoreML latency"
+  },
+  {
+   "t": "12:34",
+   "who": "principal",
+   "x": "Training seed 0 (3 models in parallel on the M4 Max GPU)"
+  },
+  {
+   "t": "12:34",
+   "who": "teacher-gemini",
+   "x": "Teachers reviewing model; principal writing train.py"
+  },
+  {
+   "t": "12:33",
+   "who": "principal",
+   "x": "Principal writing flyeye.py \u2014 connectome \u2192 masked conv dynamics"
+  },
+  {
+   "t": "12:33",
+   "who": "student",
+   "x": "Student draft failed self-test \u2192 principal patched instead of re-prescribing (time)"
+  },
+  {
+   "t": "12:33",
+   "who": "principal",
+   "x": "Principal writing flyeye.py \u2014 connectome \u2192 masked conv dynamics"
+  },
+  {
+   "t": "12:33",
+   "who": "student",
+   "x": "Student draft failed self-test \u2192 principal patched instead of re-prescribing (time)"
+  },
+  {
+   "t": "12:32",
+   "who": "principal",
+   "x": "Principal writing the connectome model (flyeye.py)"
+  },
+  {
+   "t": "12:32",
+   "who": "student",
+   "x": "Student (qwen3-coder:30b, local) writing stimuli.py from spec"
+  }
+ ],
+ "summary": "",
+ "updated": "13:57:00"
+}

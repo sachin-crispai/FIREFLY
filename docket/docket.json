@@ -1,0 +1,73 @@
+{
+ "project": "FIREFLY",
+ "videos": [
+  {
+   "id": "525a87cf",
+   "name": "IMG_8246.MOV",
+   "file": "videos/525a87cf-IMG_8246.MOV",
+   "thumb": "thumbs/525a87cf.jpg",
+   "bytes": 16467294,
+   "sha256": "525a87cf61c09110f0ab7d0e36cdaf64a34a7427ad06ae162ac67034c309312e",
+   "added": "2026-12-05 12:17",
+   "note": "",
+   "tags": [
+    "hackathon-day"
+   ],
+   "seconds": 19.2,
+   "codec": "hevc",
+   "w": 1280,
+   "h": 720
+  },
+  {
+   "id": "3229b34b",
+   "name": "IMG_8256.MOV",
+   "file": "videos/3229b34b-IMG_8256.MOV",
+   "thumb": "thumbs/3229b34b.jpg",
+   "bytes": 6154420,
+   "sha256": "3229b34b1aaf57929a4b161119dcd39d5e3aa53f8860b71b2a5000f6c9943d6a",
+   "added": "2026-12-05 12:17",
+   "note": "",
+   "tags": [
+    "hackathon-day"
+   ],
+   "seconds": 7.4,
+   "codec": "hevc",
+   "w": 1280,
+   "h": 720
+  },
+  {
+   "id": "b7b66d55",
+   "name": "IMG_8257.MOV",
+   "file": "videos/b7b66d55-IMG_8257.MOV",
+   "thumb": "thumbs/b7b66d55.jpg",
+   "bytes": 3172898,
+   "sha256": "b7b66d552002e25fb91cbc64212601a436a7efbb890743212a90f5c0df3d7355",
+   "added": "2026-12-05 12:17",
+   "note": "",
+   "tags": [
+    "hackathon-day"
+   ],
+   "seconds": 3.8,
+   "codec": "hevc",
+   "w": 1280,
+   "h": 720
+  },
+  {
+   "id": "3d9d411f",
+   "name": "IMG_8258.MOV",
+   "file": "videos/3d9d411f-IMG_8258.MOV",
+   "thumb": "thumbs/3d9d411f.jpg",
+   "bytes": 81725044,
+   "sha256": "3d9d411fbdbef77e3d0ac03e9ad63bd0525f18be13e77bf712c9bb20c77c584f",
+   "added": "2026-12-05 12:17",
+   "note": "",
+   "tags": [
+    "hackathon-day"
+   ],
+   "seconds": 96.9,
+   "codec": "hevc",
+   "w": 1280,
+   "h": 720
+  }
+ ]
+}

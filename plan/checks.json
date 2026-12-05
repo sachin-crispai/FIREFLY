@@ -1,0 +1,1 @@
+{"at": "14:58:34", "checks": [{"k": "Dog on USB", "s": "block", "d": "/dev/cu.usbmodem5AA90279831"}, {"k": "Battery on", "s": "todo", "d": "no low-power warning"}, {"k": "IR sensor in socket 39/36", "s": "block", "d": "pin36 max ? \u00b7 pin39 max ? (need ~3400 at rest)"}]}
