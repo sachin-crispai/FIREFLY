@@ -1,0 +1,15 @@
+{
+  "_rule": "Golden Rules §9 + §11. Append-only: new revisions go on TOP, nothing is ever edited or removed. STATUS.html reads this at load time and shows the current rev in its header — never type a revision number into the markup.",
+  "project": "FIREFLY",
+  "version": 1,
+  "updated": "2026-12-05",
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-05",
+      "title": "Project scaffolded",
+      "changes": ["Scaffolded from the CRISPAI template"],
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Local MERCURY runner for FIREFLY — orchestrates THIS project from inside it.
+# Delegates to the UBER repo's runner in local mode (path is relative, so it survives volume moves).
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"   # <project>/scripts
+PROJ="$(cd "$HERE/.." && pwd)"                          # project root
+UBER="$(cd "$PROJ/../XXX-XX-CRISPAI-UBER" && pwd)" || { echo "runner: cannot find UBER repo at ../XXX-XX-CRISPAI-UBER" >&2; exit 1; }
+exec "$UBER/scripts/runner.sh" local "$PROJ" "$@"

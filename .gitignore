@@ -1,0 +1,30 @@
+# Environments (shared env is symlinked; never commit it)
+# NOTE: '.venv' has NO trailing slash so it matches the .venv SYMLINK the scaffolder
+# creates ('.venv/' would only match a directory and let the symlink be committed).
+.venv
+venv/
+euclid/
+*.egg-info/
+__pycache__/
+*.py[cod]
+
+# Data & secrets
+data/
+.env
+.env.local
+credentials/
+*.key
+*.pem
+# NOTE: .env.example and .env.gpg are intentionally tracked (see governance/KEYS.md)
+
+# OS / IDE
+.DS_Store
+.idea/
+*.iml
+.vscode/
+
+# Build / cache
+build/
+dist/
+.pytest_cache/
+.ruff_cache/

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIREFLY — Project Status</title>
+<link rel="stylesheet" href="../XXX-XX-CRISPAI-UBER/brand/crispai.css">
+<style>
+/* page-local layout; brand colors/type inherited from the shared crispai.css tokens */
+:root{--panel:var(--surface);--accent2:var(--amber-500)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}
+.wrap{max-width:900px;margin:0 auto;padding:32px 22px 60px}
+header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:24px}
+h1{font-size:30px;margin:0 0 6px}.sub{color:var(--muted);margin:0}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;color:var(--accent);margin-top:10px}
+h2{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:30px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+a.card{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--ink)}
+a.card:hover{border-color:var(--accent)}.card .t{font-weight:650;font-size:16px}.card .d{color:var(--muted);font-size:13px;margin-top:4px}
+.card.todo{opacity:.6}.card.todo .t::after{content:" · not set";color:var(--accent2);font-weight:400;font-size:12px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--muted);font-size:14px;margin-top:8px}
+code{font-family:var(--mono);background:var(--line);border-radius:5px;padding:1px 6px;font-size:13px}
+footer{margin-top:40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+.badge.rev{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:700;margin-left:8px}
+.rev-item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.rev-item.now{border-color:var(--accent)}
+.rev-item .rh{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+.rev-item .rn{font:700 12px/1 var(--mono);padding:5px 8px;border-radius:5px;border:1px solid var(--line);color:var(--muted)}
+.rev-item.now .rn{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.rev-item .rt{font-weight:650}.rev-item .rd{margin-left:auto;font:12px var(--mono);color:var(--muted)}
+.rev-item ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>FIREFLY</h1>
+  <p class="sub">Neuraffica 'Fly Brain & Tiny Machines' BioCompute hackathon entry: a fruit-fly-connectome-shaped tiny network that beats a same-size baseline at an edge vision task, run on a device.</p>
+  <span class="badge">● active</span>
+  <a class="badge rev" href="#history" id="revpill" style="text-decoration:none">REV —</a>
+  <div class="meta"><span>Code: <code>145-00</code></span><span>Repo: <code>FIREFLY</code></span><span id="revdate"></span></div>
+</header>
+
+<h2>Source &amp; code</h2>
+<div class="grid">
+  <a class="card" href="https://github.com/CRISPAI/FIREFLY" target="_blank" rel="noopener"><div class="t">📦 GitHub repository</div><div class="d">CRISPAI/FIREFLY</div></a>
+  <a class="card" href="README.md"><div class="t">📖 README</div><div class="d">overview &amp; setup</div></a>
+  <a class="card" href="docs/ARCHITECTURE.md"><div class="t">🏛️ Architecture</div><div class="d">design notes</div></a>
+</div>
+
+<h2>Runner &amp; models</h2>
+<div class="grid">
+  <a class="card" href="MODELS.md"><div class="t">🧠 Models</div><div class="d">best models &amp; costs for this project</div></a>
+  <a class="card" href="scripts/runner"><div class="t">🏃 Local runner</div><div class="d"><code>./scripts/runner</code> — coordinator + NEON pool</div></a>
+  <a class="card" href="CLAUDE.md"><div class="t">🤖 Agent entry</div><div class="d">Golden Rules + project notes</div></a>
+</div>
+
+<h2>External resources <span style="font-weight:400;text-transform:none">(add links as they exist)</span></h2>
+<div class="grid">
+  <a class="card todo" href="#"><div class="t">💳 Billing</div><div class="d">cloud / API billing</div></a>
+  <a class="card todo" href="#"><div class="t">🌐 Website</div><div class="d">project / product site</div></a>
+  <a class="card todo" href="#"><div class="t">📊 Analytics</div><div class="d">usage / metrics</div></a>
+  <a class="card todo" href="#"><div class="t">📚 Docs site</div><div class="d">published docs</div></a>
+</div>
+
+<h2 id="history">Version history <span style="font-weight:400;text-transform:none">— append-only, newest first (Golden Rules §9, §11.3)</span></h2>
+<div id="revs" class="sub">loading…</div>
+
+<footer>Project status hub — the standard CRISPAI format: one page per project linking every related resource. Replace “not set” cards with real URLs.</footer>
+</div>
+<script>
+/* Rule 11.3 — the revision is DATA. Never type it into this file. */
+fetch('version.json?v=' + Date.now()).then(r => r.json()).then(v => {
+  document.getElementById('revpill').textContent = 'REV ' + v.version;
+  document.getElementById('revdate').textContent = 'Updated ' + v.updated;
+  document.getElementById('revs').innerHTML = v.history.map((h, i) => `
+    <div class="rev-item ${i === 0 ? 'now' : ''}">
+      <div class="rh"><span class="rn">REV ${h.rev}</span><span class="rt">${h.title}</span>
+        <span class="rd">${h.date}${i === 0 ? ' · current' : ''}</span></div>
+      <ul>${h.changes.map(c => `<li>${c}</li>`).join('')}</ul>
+    </div>`).join('');
+}).catch(e => { document.getElementById('revs').textContent = 'version.json could not be read — ' + e; });
+</script>
+</body>
+</html>
