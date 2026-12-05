@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRISPAI Boots — a fruit-fly brain in a robot dog</title>
+<style>
+  :root { --bg:#0b0f14; --panel:#131a22; --ink:#f3f4f6; --dim:#9ca3af; --y:#fbbf24; --g:#34d399; --r:#f87171; --b:#60a5fa; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { background:#000; height:100%; overflow:hidden; font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif; color:var(--ink); }
+  #stage { position:absolute; left:50%; top:50%; width:1280px; height:720px; transform-origin:center; }
+  .slide { position:absolute; inset:0; background:var(--bg); padding:56px 64px; display:none; overflow:hidden; }
+  .slide.on { display:block; }
+  .kick { color:var(--y); font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:18px; }
+  h1 { font-size:76px; line-height:1.02; font-weight:800; letter-spacing:-.02em; margin-top:14px; }
+  h2 { font-size:50px; line-height:1.08; font-weight:800; letter-spacing:-.01em; margin-top:10px; }
+  .y { color:var(--y); }
+  p.lead { font-size:28px; line-height:1.38; color:#d1d5db; margin-top:22px; }
+  ul.big { list-style:none; margin-top:26px; }
+  ul.big li { font-size:28px; line-height:1.3; margin:0 0 16px; padding-left:30px; position:relative; color:#e5e7eb; }
+  ul.big li:before { content:""; position:absolute; left:0; top:13px; width:12px; height:12px; border-radius:3px; background:var(--y); }
+  .foot { position:absolute; left:64px; right:64px; bottom:26px; display:flex; justify-content:space-between; font-size:15px; color:#6b7280; letter-spacing:.04em; }
+  .foot b { color:var(--y); font-weight:700; }
+  .bar { position:absolute; left:0; top:0; bottom:0; width:10px; background:var(--y); }
+  /* media column for clip slides (video is overlaid here in the mp4) */
+  .media { position:absolute; right:0; top:0; width:405px; height:720px; background:#000; }
+  .media img { width:100%; height:100%; object-fit:cover; display:block; }
+  .foot.withmedia { right:469px; }
+  .textcol { width:770px; }
+  .tag { display:inline-block; font-size:16px; font-weight:700; color:#111; background:var(--y); padding:5px 12px; border-radius:6px; letter-spacing:.06em; }
+  /* title */
+  .title-photo { position:absolute; right:0; top:0; height:720px; width:405px; object-fit:cover; }
+  .title-photo-fade { position:absolute; right:405px; top:0; width:120px; height:720px; background:linear-gradient(90deg,var(--bg),transparent); transform:translateX(120px); }
+  /* brain diagram */
+  .flow { display:flex; align-items:stretch; gap:16px; margin-top:34px; }
+  .node { background:var(--panel); border:2px solid #263241; border-radius:14px; padding:16px 16px; flex:1; }
+  .node .n { font-size:40px; font-weight:800; color:var(--y); line-height:1; }
+  .node .t { font-size:20px; font-weight:700; margin-top:8px; }
+  .node .s { font-size:17px; color:var(--dim); margin-top:6px; line-height:1.35; }
+  .arrow { align-self:center; font-size:34px; color:var(--y); }
+  .outs { display:flex; flex-direction:column; gap:12px; flex:1.05; }
+  .outs .node { flex:1; }
+  .ap { border-color:var(--g) !important; } .ap .n { color:var(--g); }
+  .av { border-color:var(--r) !important; } .av .n { color:var(--r); }
+  .da { margin-top:26px; background:#1a1408; border:2px solid #5b4510; border-radius:14px; padding:16px 20px; font-size:22px; line-height:1.4; }
+  /* behaviour cards */
+  .cards { display:flex; flex-direction:column; gap:14px; margin-top:26px; }
+  .card { display:flex; align-items:center; gap:20px; background:var(--panel); border-radius:14px; padding:14px 20px; border-left:8px solid var(--y); }
+  .card .e { font-size:46px; width:60px; text-align:center; }
+  .card .w { font-size:26px; font-weight:800; }
+  .card .d { font-size:21px; color:#d1d5db; margin-top:2px; }
+  .card.g { border-left-color:var(--g); } .card.r { border-left-color:var(--r); } .card.b { border-left-color:var(--b); }
+  /* hardware */
+  .hw { display:flex; flex-direction:column; gap:14px; margin-top:26px; }
+  .hw div { background:var(--panel); border-radius:14px; padding:16px 20px; font-size:22px; line-height:1.35; }
+  .hw b { color:var(--y); font-size:24px; display:block; margin-bottom:2px; }
+  .wire { margin-top:18px; font-family:Menlo,monospace; font-size:18px; color:var(--dim); }
+  /* results */
+  .cols { display:flex; gap:34px; margin-top:22px; }
+  .col { flex:1; }
+  .col h3 { font-size:22px; color:var(--y); letter-spacing:.04em; margin-bottom:12px; }
+  .row { display:flex; align-items:center; gap:12px; margin:10px 0; }
+  .row .l { width:150px; font-size:20px; color:#e5e7eb; }
+  .row .track { flex:1; height:34px; background:#1f2937; border-radius:7px; overflow:hidden; }
+  .row .fill { height:100%; border-radius:7px; }
+  .row .v { width:118px; white-space:nowrap; text-align:right; font-size:24px; font-weight:800; }
+  .note { font-size:18px; color:var(--dim); margin-top:10px; line-height:1.4; }
+  .big2 { display:flex; gap:18px; margin-top:16px; }
+  .big2 div { flex:1; background:var(--panel); border-radius:14px; padding:14px 18px; }
+  .big2 .k { font-size:44px; font-weight:800; color:var(--y); line-height:1; }
+  .big2 .s { font-size:17px; color:#d1d5db; margin-top:6px; line-height:1.3; }
+  /* honest */
+  .split { display:flex; gap:30px; margin-top:28px; }
+  .split > div { flex:1; background:var(--panel); border-radius:16px; padding:24px 26px; }
+  .split h3 { font-size:24px; margin-bottom:12px; }
+  .split p, .split li { font-size:23px; line-height:1.42; color:#e5e7eb; }
+  .split ul { list-style:none; } .split li { margin-bottom:10px; } .split li b { color:var(--y); }
+  .stamp { margin-top:30px; font-size:26px; color:var(--y); font-weight:800; }
+  #nav { position:fixed; right:14px; bottom:10px; font:13px -apple-system,sans-serif; color:#555; }
+  body.render #nav { display:none; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 TITLE -->
+<section class="slide" data-n="1">
+  <div class="bar"></div>
+  <img class="title-photo" src="img/boots.jpg" alt="Boots, a yellow Petoi Bittle X robot dog">
+  <div class="textcol" style="width:720px">
+    <div class="kick">Fly Brain &amp; Tiny Machines · BioCompute hackathon</div>
+    <h1 style="margin-top:70px">CRISPAI <span class="y">Boots</span></h1>
+    <p class="lead" style="font-size:32px">A fruit-fly mushroom body running a robot dog.<br>It learns what to approach and what to avoid from one or two examples.</p>
+    <p class="lead" style="margin-top:40px;font-size:22px;color:var(--dim)">Boots = Petoi Bittle X · XIAO ESP32-S3 camera · brain on a MacBook</p>
+  </div>
+  <div class="foot withmedia"><span>Team <b>CRISPAI Boots</b></span><span>Neuraffica · 2026-12-05</span></div>
+</section>
+
+<!-- 2 PROBLEM -->
+<section class="slide" data-n="2">
+  <div class="bar"></div>
+  <div class="kick">The question</div>
+  <h2>Can a fly-shaped brain teach a tiny robot<br><span class="y">what to approach and what to avoid</span><br>from one or two examples?</h2>
+  <ul class="big" style="margin-top:40px">
+    <li>Robots usually need thousands of labelled examples.</li>
+    <li>A fruit fly learns good vs. bad from one or two experiences.</li>
+    <li>And the second question: <b class="y">does the fly's actual wiring matter?</b></li>
+  </ul>
+  <div class="foot"><span><b>CRISPAI Boots</b></span><span>2 / 8</span></div>
+</section>
+
+<!-- 3 BRAIN -->
+<section class="slide" data-n="3">
+  <div class="bar"></div>
+  <div class="kick">The brain · fly mushroom body (Aso et al. 2014)</div>
+  <h2>Camera → sparse code → <span class="y">two output neurons</span></h2>
+  <div class="flow">
+    <div class="node"><div class="n">📷</div><div class="t">Camera image</div><div class="s">160×120 frame from Boots's camera</div></div>
+    <div class="arrow">→</div>
+    <div class="node"><div class="n">64</div><div class="t">Projection neurons</div><div class="s">colour + edge features</div></div>
+    <div class="arrow">→</div>
+    <div class="node" style="flex:1.25"><div class="n">2000</div><div class="t">Kenyon cells</div><div class="s">each wired to 7 random PNs · APL inhibition: only the <b class="y">top 5%</b> fire</div></div>
+    <div class="arrow">→</div>
+    <div class="outs">
+      <div class="node ap"><div class="n">MBON</div><div class="t">approach</div></div>
+      <div class="node av"><div class="n">MBON</div><div class="t">avoid</div></div>
+    </div>
+  </div>
+  <div class="da"><b class="y">Dopamine learning.</b> Reward weakens KC→avoid synapses of the active cells; punish weakens KC→approach. <b class="y">One click = one lesson.</b></div>
+  <div class="foot"><span><b>CRISPAI Boots</b></span><span>3 / 8</span></div>
+</section>
+
+<!-- 4 TRAINING (clip: IMG_8541) -->
+<section class="slide" data-n="4">
+  <div class="bar"></div>
+  <div class="media"><img src="img/train.jpg" alt="Operator shows pizza to the camera"></div>
+  <div class="textcol" style="width:740px">
+    <div class="kick">Training · one click = one lesson</div>
+    <h2>Show it. <span class="y">Click it.</span><br>Boots learns.</h2>
+    <div class="cards">
+      <div class="card g"><div class="e">🍕</div><div><div class="w">Reward</div><div class="d">weakens KC→avoid for the active cells</div></div></div>
+      <div class="card r"><div class="e">🍊</div><div><div class="w">Punish</div><div class="d">weakens KC→approach for the active cells</div></div></div>
+      <div class="card b"><div class="e">🥤</div><div><div class="w">Neutral</div><div class="d">the cue to sit</div></div></div>
+    </div>
+    <p class="lead" style="font-size:20px;color:var(--dim)">Trained from the operator's own phone video.</p>
+  </div>
+  <div class="foot withmedia"><span><b>CRISPAI Boots</b></span><span>4 / 8</span></div>
+</section>
+
+<!-- 5 BEHAVIOURS + HOME (clip: IMG_8544) -->
+<section class="slide" data-n="5">
+  <div class="bar"></div>
+  <div class="media"><img src="img/home.jpg" alt="The BOOTS home mat"></div>
+  <div class="textcol" style="width:740px">
+    <div class="kick">Behaviours</div>
+    <h2>Approach. Avoid. Sit.<br><span class="y">Then go home.</span></h2>
+    <div class="cards">
+      <div class="card g"><div class="e">🍕</div><div><div class="w">Pizza → walks forward &amp; dances</div></div></div>
+      <div class="card r"><div class="e">🍊</div><div><div class="w">Orange → jumps "no!" &amp; backs away</div></div></div>
+      <div class="card b"><div class="e">🥤</div><div><div class="w">Cup → sits</div></div></div>
+    </div>
+    <p class="lead" style="font-size:22px">Stays within ±1 foot of his home, the <b class="y">BOOTS</b> mat. An overhead camera tracks his yellow body and walks him back.</p>
+  </div>
+  <div class="foot withmedia"><span><b>CRISPAI Boots</b></span><span>5 / 8</span></div>
+</section>
+
+<!-- 6 HARDWARE (clip: IMG_8542) -->
+<section class="slide" data-n="6">
+  <div class="bar"></div>
+  <div class="media"><img src="img/pen.jpg" alt="Boots in his pen"></div>
+  <div class="textcol" style="width:740px">
+    <div class="kick">Tiny machine</div>
+    <h2>No cables. <span class="y">All Bluetooth.</span></h2>
+    <div class="hw">
+      <div><b>Petoi Bittle X</b>Bluetooth (Bittle61_SSP), no cable</div>
+      <div><b>Seeed XIAO ESP32-S3 Sense</b>160×120 JPEG over Bluetooth, ~12 fps</div>
+      <div><b>MacBook</b>runs the mushroom-body brain</div>
+    </div>
+    <div class="wire">camera ─BLE→ brain ─BLE→ legs</div>
+  </div>
+  <div class="foot withmedia"><span><b>CRISPAI Boots</b></span><span>6 / 8</span></div>
+</section>
+
+<!-- 7 RESULTS -->
+<section class="slide" data-n="7">
+  <div class="bar"></div>
+  <div class="kick">Results · real numbers</div>
+  <h2 style="font-size:44px">It learns. And <span class="y">fly wiring matters.</span></h2>
+  <div class="cols">
+    <div class="col">
+      <h3>BOOTS · TRAINED ON MY VIDEO, TESTED ON RE-SHOWS</h3>
+      <div class="row"><div class="l">🍕 → approach</div><div class="track"><div class="fill" style="width:70%;background:var(--g)"></div></div><div class="v">70%</div></div>
+      <div class="row"><div class="l">🍊 → avoid</div><div class="track"><div class="fill" style="width:66%;background:var(--r)"></div></div><div class="v">66%</div></div>
+      <div class="row"><div class="l">🥤 → sit</div><div class="track"><div class="fill" style="width:93%;background:var(--b)"></div></div><div class="v">93%</div></div>
+      <div class="row"><div class="l">wrong way</div><div class="track"><div class="fill" style="width:3%;background:#9ca3af"></div></div><div class="v">≤3%</div></div>
+      <p class="note">% of frames. Boots needs 4 agreeing frames before acting.</p>
+    </div>
+    <div class="col">
+      <h3>FLYEYE · LOOMING-HAND DETECTOR</h3>
+      <div class="row"><div class="l">fly wiring</div><div class="track"><div class="fill" style="width:91%;background:var(--y)"></div></div><div class="v">91%</div></div>
+      <div class="row"><div class="l">shuffled wiring</div><div class="track"><div class="fill" style="width:82%;background:#6b7280"></div></div><div class="v">76–82%</div></div>
+      <div class="row"><div class="l">CNN</div><div class="track"><div class="fill" style="width:55%;background:#4b5563"></div></div><div class="v">51–55%</div></div>
+      <p class="note">Fly optic-lobe connectome (FIB-25/19): 65 cell types, 605 signed edges · Lappalainen 2024 flyvis</p>
+      <div class="big2"><div><div class="k">34/34</div><div class="s">threats caught by the connectome (kit simulator)</div></div><div><div class="k" style="color:#6b7280">0/34</div><div class="s">caught by random wiring</div></div></div>
+    </div>
+  </div>
+  <div class="foot"><span><b>CRISPAI Boots</b></span><span>7 / 8</span></div>
+</section>
+
+<!-- 8 HONEST + NEXT -->
+<section class="slide" data-n="8">
+  <div class="bar"></div>
+  <div class="kick">Honest caveat · what's next</div>
+  <h2>The win is <span class="y">one-shot learning on-device</span>,<br>not raw accuracy.</h2>
+  <div class="split">
+    <div>
+      <h3 class="y">Caveat</h3>
+      <p>On a synthetic 3-class few-shot test, plain logistic regression beat the fly circuit: <b>0.73 vs 0.49</b> at 5 shots.</p>
+    </div>
+    <div>
+      <h3 class="y">Next</h3>
+      <ul>
+        <li><b>On-board readout</b> on the XIAO</li>
+        <li><b>Camera-closed-loop</b> homing</li>
+        <li><b>More objects</b> to love and avoid</li>
+      </ul>
+    </div>
+  </div>
+  <div class="stamp">Thanks from Boots 🐾 · team CRISPAI Boots</div>
+  <div class="foot"><span><b>CRISPAI Boots</b></span><span>8 / 8</span></div>
+</section>
+
+</div>
+<div id="nav">← → to navigate · F for fullscreen</div>
+<script>
+  const S=[...document.querySelectorAll('.slide')]; let i=0;
+  function show(n){ i=Math.max(0,Math.min(S.length-1,n)); S.forEach((s,k)=>s.classList.toggle('on',k===i)); history.replaceState(null,'','#'+(i+1)); }
+  function fit(){ const st=document.getElementById('stage'); const k=Math.min(innerWidth/1280,innerHeight/720); st.style.transform='translate(-50%,-50%) scale('+k+')'; }
+  addEventListener('resize',fit); fit();
+  addEventListener('keydown',e=>{ if(['ArrowRight','PageDown',' '].includes(e.key)) show(i+1); if(['ArrowLeft','PageUp'].includes(e.key)) show(i-1); if(e.key==='f') document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); });
+  addEventListener('click',e=>show(i+(e.clientX>innerWidth/2?1:-1)));
+  show((parseInt(location.hash.slice(1))||1)-1);
+  if(location.search.includes('render')) document.body.classList.add('render');
+</script>
+</body>
+</html>
