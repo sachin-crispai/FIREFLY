@@ -1,0 +1,4 @@
+build/png/
+build/seg/
+build/s[0-9][0-9].txt
+build/timings.txt
