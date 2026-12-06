@@ -360,6 +360,7 @@ FIELD_VIDEO = os.path.join(ROOT, "docket/videos/IMG_8542.mov")
 BRAIN = Brain(); DOG = Dog(O.dog or pick_dog_port(), O.walk_s, O.gap)
 STATE = {"decision": "sit", "streak": 0, "drive": 0.0, "frames": 0}
 LAST = {"out": None, "xiao": None, "xiao_t": 0.0}
+VH = {"h": [], "rc": 0.0}                               # battery voltage history (charge-rate trend)
 
 
 TICK = threading.Lock()
@@ -402,7 +403,9 @@ class H(BaseHTTPRequestHandler):
     def send(self, code, body, ctype="application/json"):
         b = body if isinstance(body, bytes) else json.dumps(body).encode()
         self.send_response(code); self.send_header("Content-Type", ctype)
-        self.send_header("Access-Control-Allow-Origin", "http://127.0.0.1:8809")   # display-plane buttons
+        o = self.headers.get("Origin", "")
+        if o in ("http://127.0.0.1:8809", "http://127.0.0.1:8812"):               # display plane + dog panel
+            self.send_header("Access-Control-Allow-Origin", o)
         self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
 
     def do_GET(self):
@@ -413,7 +416,37 @@ class H(BaseHTTPRequestHandler):
             try:
                 import urllib.request
                 d = json.loads(urllib.request.urlopen("http://127.0.0.1:8812/api/state", timeout=2).read())
-                return self.send(200, {k: d.get(k) for k in ("connected", "port", "voltage", "low_power", "mode", "error")})
+                if d.get("connected") and time.time() - (d.get("voltage_t") or 0) > 20 and not DOG.busy:
+                    try:                                          # fresh battery reading every ~20 s
+                        r = urllib.request.Request("http://127.0.0.1:8812/api/cmd", data=b'{"op":"voltage"}', method="POST",
+                            headers={"X-Dog-Key": open(os.path.join(ROOT, "dog/.owner-key")).read().strip(), "Content-Type": "application/json"})
+                        urllib.request.urlopen(r, timeout=4).read()
+                        d = json.loads(urllib.request.urlopen("http://127.0.0.1:8812/api/state", timeout=2).read())
+                    except Exception:
+                        pass
+                if "Service Discovery" in str(d.get("error")) and not DOG.armed and time.time() - VH["rc"] > 60:
+                    VH["rc"] = time.time()                       # stale Bluetooth link (e.g. after charging) → reconnect
+                    try:
+                        r = urllib.request.Request("http://127.0.0.1:8812/api/cmd", data=b'{"op":"reconnect"}', method="POST",
+                            headers={"X-Dog-Key": open(os.path.join(ROOT, "dog/.owner-key")).read().strip(), "Content-Type": "application/json"})
+                        urllib.request.urlopen(r, timeout=60).read()
+                    except Exception:
+                        pass
+                v = d.get("voltage")       # Bittle X 2S Li-ion: 8.4 V full · ~7.4 V nominal · ≤6.8 V low
+                pct = None if v is None or v < 5 else int(max(0, min(100, (v - 6.8) / (8.4 - 6.8) * 100)))
+                vt = d.get("voltage_t")
+                if v is not None and v >= 5 and vt and (not VH["h"] or VH["h"][-1][0] != vt):
+                    VH["h"] = [p for p in VH["h"] if vt - p[0] < 600] + [(vt, v)]
+                rate = eta = None
+                pts = [p for p in VH["h"] if p[0] > (vt or 0) - 300]
+                if len(pts) >= 4 and pts[-1][0] - pts[0][0] > 60:
+                    ts = np.array([p[0] for p in pts]); vs = np.array([p[1] for p in pts])
+                    rate = float(np.polyfit(ts - ts[0], vs, 1)[0] * 60)          # volts per minute
+                    if rate > 0.002 and v < 8.4:
+                        eta = round((8.4 - v) / rate)
+                return self.send(200, dict({k: d.get(k) for k in ("connected", "port", "voltage", "low_power", "mode", "error")},
+                                           rate=None if rate is None else round(rate, 4), eta_min=eta, samples=len(pts),
+                                           pct=pct, voltage_age=round(time.time() - (d.get("voltage_t") or 0)), off=v is not None and v < 5))
             except Exception as e:
                 return self.send(200, {"connected": False, "error": f"dogd not reachable: {e}"})
         if path == "/state":

@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRISPAI Boots — Red Book (demo → presentation)</title>
+<style>
+body{margin:0;background:#0b0f1a;color:#e8ecf8;font:20px/1.45 system-ui,-apple-system,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:24px 24px 60px}
+h1{font-size:36px;margin:0 0 4px;color:#f87171}h2{font-size:24px;margin:34px 0 10px;color:#fbbf24;border-bottom:1px solid #334155;padding-bottom:6px}
+.sub{color:#94a3b8;font-size:17px}table{width:100%;border-collapse:collapse;margin:8px 0}td,th{border:1px solid #334155;padding:9px 12px;vertical-align:top;text-align:left}
+th{background:#111827;color:#cbd5e1;font-size:16px;text-transform:uppercase;letter-spacing:.05em}
+ol li,ul li{margin:6px 0}.box{background:#111827;border:2px solid #334155;border-radius:14px;padding:14px 18px;margin:10px 0}
+.red{border-color:#ef4444}.amb{border-color:#f59e0b}.grn{border-color:#22c55e}code{background:#1e293b;border-radius:5px;padding:1px 6px;font-size:17px}
+a{color:#7dd3fc}img{border-radius:12px;border:3px solid #fbbf24}
+@media print{body{background:#fff;color:#000}h2{color:#b45309}.box{border-color:#999}th{background:#eee;color:#000}a{color:#000}}
+@media(max-width:640px){body{font-size:17px}h1{font-size:26px}}
+</style></head><body><div class="wrap">
+<div style="display:flex;gap:18px;align-items:center"><img src="boots.jpg" alt="Boots" style="height:130px">
+<div><h1>🔴 Red Book — CRISPAI Boots</h1><div class="sub">Demo → recording → presentation → submit. One page, in order. ·
+<a href="progress.html">← live display page</a> · <a href="../presentation/slides.html">slides</a></div></div></div>
+
+<h2>1 · Battery first</h2>
+<div class="box amb">Watch <b>🔋</b> at the top of the <a href="progress.html">display page</a> or the dog control panel (:8812). It reads the dog every 20 s and shows the trend
+(<b>⚡ charging +mV/min · full in ~N min</b>, or <b>▼ draining</b>).</div>
+<table><tr><th>Pack (at rest)</th><th>Per cell</th><th>Left</th><th>Do</th></tr>
+<tr><td>8.4 V</td><td>4.20</td><td>full</td><td>go</td></tr>
+<tr><td>7.8 V</td><td>3.90</td><td>~75%</td><td>go — plenty for the demo</td></tr>
+<tr><td>7.45 V</td><td>3.72</td><td>~40–50%</td><td>a few minutes of demo; charge if you can</td></tr>
+<tr><td>7.2 V</td><td>3.60</td><td>~20%</td><td>charge now</td></tr>
+<tr><td>≤ 6.8 V</td><td>3.40</td><td>empty</td><td>dog warns low power — stop</td></tr>
+<tr><td>&lt; 5 V</td><td>—</td><td>“battery OFF”</td><td>long-press the battery button; or the link is stale → <b>Reconnect</b></td></tr></table>
+<div class="sub">Voltage sags a few tenths while walking — judge it at rest. The board reports voltage only, so % is an estimate.</div>
+
+<h2>2 · Set up the pen</h2>
+<ol><li>Battery ON (long-press). Dog box says <b>BLE Bittle61_SSP</b>, no cable needed.</li>
+<li>Overhead camera (XIAO) pointed <b>down at the pen</b> — display page says “camera sees Boots: yes”.</li>
+<li>Boots on his <b>BOOTS</b> mat → <b>🎯 Set BOOTS home here</b>.</li>
+<li>Objects ready on the suitcase: 🍕 pizza · 🥤 cup · 🍊 orange.</li>
+<li><b>2 · Dog moves: ON</b> → Boots stands. Click again any time = STOP (dog rests). Big red <b>■ STOP</b> in the dog panel too.</li></ol>
+
+<h2>3 · Shot list (record on the phone, ~60–90 s)</h2>
+<table><tr><th>#</th><th>Show / press</th><th>Boots should</th></tr>
+<tr><td>1</td><td>Wide shot: Boots on BOOTS mat, camera overhead, laptop page</td><td>stand at home</td></tr>
+<tr><td>2</td><td>🍕 pizza in view (or <b>🐶 Happy</b>)</td><td>2 steps forward + dance</td></tr>
+<tr><td>3</td><td>🥤 cup (or <b>🥤 Neutral</b>)</td><td>sit</td></tr>
+<tr><td>4</td><td>🍊 orange (or <b>🍊 Punish</b>)</td><td>jump “no!” + 3 steps back</td></tr>
+<tr><td>5</td><td>empty pen ~6 s (or <b>🏠 BOOTS</b>)</td><td>walks back home</td></tr>
+<tr><td>6</td><td>Close-up of the display page decision + drive bar</td><td>shows APPROACH / SIT / AVOID</td></tr></table>
+<div class="sub">Never more than ±4 steps (~1 ft) from home. If he drifts: ⬆ ⬇ ⟲ ⟳ (≈1 inch / small turn) then 🎯 again.</div>
+
+<h2>4 · Symptom → fix</h2>
+<table><tr><th>You see</th><th>Do</th></tr>
+<tr><td>Dog box “dog offline” or battery stuck / 2.2 V</td><td>Dog panel → <b>Reconnect</b> (auto-reconnects after ~60 s when idle)</td></tr>
+<tr><td>Buttons say “arm the dog first”</td><td><b>2 · Dog moves: ON</b></td></tr>
+<tr><td>Camera picture black / wall</td><td>Tilt the XIAO down at the pen; check it is powered</td></tr>
+<tr><td>Floor alone triggers moves</td><td>Empty pen → <b>1 · Learn background</b></td></tr>
+<tr><td>Pizza / orange not recognised from the overhead view</td><td>Object in view → <b>Teach 🍕 / 🍊 / 🥤</b> 2–3× each</td></tr>
+<tr><td>Steps too long / short</td><td><b>step − / +</b> (4 steps ≈ 1 ft)</td></tr>
+<tr><td>Anything scary</td><td><b>Dog moves</b> again or <b>■ STOP</b></td></tr></table>
+
+<h2>5 · Push the presentation</h2>
+<ol><li><b>You:</b> upload the recording to the video portal → <a href="http://127.0.0.1:8809/docket/">:8809/docket</a>.</li>
+<li><b>Claude:</b> puts the clip on slide 5 (behaviours), rebuilds <code>presentation/boots-3min.mp4</code> (≤ 3:00), pushes to
+<a href="https://github.com/sachin-crispai/FIREFLY/tree/feat/crispai-boots">sachin-crispai/FIREFLY · feat/crispai-boots</a>.</li>
+<li><b>You:</b> watch it once (voice = Samantha; the script says “my video” — keep or re-record per slide into <code>presentation/audio/s01–s08</code>).</li>
+<li><b>You:</b> repo → public (or add judges) · YouTube unlisted · submit the form: team <b>CRISPAI Boots</b>, title, YouTube link, code link, kit PR #.</li></ol>
+
+<h2>6 · What we claim (numbers on the slides)</h2>
+<ul><li>Trained from the operator's own video, tested on later re-shows: 🍕 approach 70% · 🍊 avoid 66% · 🥤 sit 93% · wrong way ≤ 3% of frames; 4 agreeing frames before acting.</li>
+<li>FlyEye (fly optic-lobe connectome): fly wiring 91% · shuffled 76–82% · CNN 51–55%.</li>
+<li>Kit simulator: connectome 34/34 threats · random 0/34.</li>
+<li>Honest caveat: on a synthetic 3-class few-shot test, logistic regression beat the fly circuit (0.73 vs 0.49) — the fly win is one-shot dopamine learning on-device.</li></ul>
+</div></body></html>

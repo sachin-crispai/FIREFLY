@@ -27,6 +27,9 @@ iframe{width:100%;height:470px;border:1px solid var(--line);border-radius:10px;b
 .wide{grid-column:1/-1}.ro{display:none;background:#3b1d1d;color:#fecaca;border:1px solid var(--bad);border-radius:10px;padding:8px 12px;margin:10px 12px 0}
 body.readonly .ro{display:block}.flash{animation:fl .6s}@keyframes fl{from{background:#0e7490}}
 .esc{color:#fff;background:var(--bad);border-radius:8px;padding:2px 8px}
+#bat{display:flex;align-items:center;gap:16px;margin:10px 16px;padding:12px 18px;border-radius:14px;border:2px solid #334155;background:#0f172a}
+#bat .bl{font:800 22px system-ui;white-space:nowrap}#bat .bb{flex:1;height:30px;background:#1e293b;border-radius:10px;overflow:hidden;border:2px solid #475569}
+#bat .bb i{display:block;height:100%;width:0;background:#4ade80;transition:width .5s}#bat .bv{font:800 26px ui-monospace,monospace;min-width:240px;text-align:right}
 </style></head>
 <body>
 <header>
@@ -35,6 +38,7 @@ body.readonly .ro{display:block}.flash{animation:fl .6s}@keyframes fl{from{backg
   <span id="p-mode" class="pill">…</span><span id="p-batt" class="pill">…</span><span id="p-imu" class="pill">…</span>
   <button id="stop" title="Space">■ STOP</button>
 </header>
+<div id="bat"><div class="bl">🔋 Battery</div><div class="bb"><i id="bfill"></i></div><div><div class="bv" id="bv">—</div><div id="btr" style="text-align:right;color:#94a3b8;font-size:14px">—</div></div></div>
 <div class="ro">Read-only view — this browser does not hold the owner key, so every control is locked. Open the panel with <code>bin/firefly dog</code>.</div>
 <main>
 
@@ -206,5 +210,16 @@ async function poll(){try{ST=await (await fetch('/api/state',{headers:{'X-Dog-Ke
   const st=s.stats||{};$('link').innerHTML=[['Model',s.model],['Firmware',s.version],['Port',s.port],['dogd pid',s.pid],['Commands',st.commands],['Echo timeouts',st.echo_timeouts],['IMU samples',st.imu_samples],['Queue',s.queue],['Other USB',s.ports.join(', ').replace(/\/dev\/cu\./g,'')]]
     .map(([k,v])=>`<dt>${k}</dt><dd>${v??'–'}</dd>`).join('');
 }
+let lastV=0;
+function bat(s){const v=s.voltage,pc=v==null||v<5?null:Math.max(0,Math.min(100,Math.round((v-6.8)/(8.4-6.8)*100)));  // 2S Li-ion: 8.4 full · 6.8 low
+ const f=document.getElementById('bfill');f.style.width=(pc??0)+'%';f.style.background=pc==null?'#475569':pc<20?'#ef4444':pc<45?'#f59e0b':'#4ade80';
+ document.getElementById('bat').style.borderColor=(pc!=null&&pc<20)||(v!=null&&v<5)||s.low_power?'#ef4444':'#334155';
+ const age=s.voltage_t?Math.round(s.now-s.voltage_t):null;
+ document.getElementById('bv').textContent=!s.connected?'dog offline':s.low_power?'LOW — charge now':v==null?'reading…':v<5?`battery OFF (${v} V)`:`${pc}% · ${v.toFixed(2)} V`+(age!=null?` · ${age}s ago`:'');
+ if(OWN&&s.connected&&(!s.voltage_t||s.now-s.voltage_t>20)&&Date.now()-lastV>20000){lastV=Date.now();
+  fetch('/api/cmd',{method:'POST',headers:{'X-Dog-Key':KEY,'Content-Type':'application/json'},body:'{"op":"voltage"}'}).catch(()=>{})}}
+setInterval(()=>{if(ST)bat(ST)},1000);
+setInterval(async()=>{try{const d=await (await fetch('http://127.0.0.1:8811/dog')).json();
+ document.getElementById('btr').textContent=d.rate==null?`trend: collecting (${d.samples||0} readings)`:(d.rate>0.002?`⚡ charging +${(d.rate*1000).toFixed(0)} mV/min`+(d.eta_min!=null?` · full in ~${d.eta_min} min`:''):d.rate<-0.002?`▼ draining ${(d.rate*1000).toFixed(0)} mV/min`:'≈ steady')}catch(e){}},5000);
 poll();setInterval(poll,400);
 </script></body></html>
