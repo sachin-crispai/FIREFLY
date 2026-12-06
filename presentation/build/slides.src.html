@@ -76,6 +76,11 @@
   .split p, .split li { font-size:23px; line-height:1.42; color:#e5e7eb; }
   .split ul { list-style:none; } .split li { margin-bottom:10px; } .split li b { color:var(--y); }
   .stamp { margin-top:30px; font-size:26px; color:var(--y); font-weight:800; }
+  .step { position:absolute; top:168px; width:274px; }
+  .step .sm { width:274px; height:356px; background:#000; border-radius:0; overflow:hidden; }
+  .step .sm img { width:100%; height:100%; object-fit:cover; display:block; }
+  .step .sc { margin-top:12px; font-size:17px; line-height:1.35; color:#d1d5db; border-top:4px solid var(--y); padding-top:10px; }
+  .step .sc b { display:block; color:var(--y); font-size:23px; margin-bottom:4px; }
   #nav { position:fixed; right:14px; bottom:10px; font:13px -apple-system,sans-serif; color:#555; }
   body.render #nav { display:none; }
 </style>
@@ -130,21 +135,18 @@
   <div class="foot"><span><b>CRISPAI Boots</b></span><span>3 / 8</span></div>
 </section>
 
-<!-- 4 TRAINING (clip: IMG_8541) -->
+<!-- 4 HOW WE TRAINED BOOTS (4 clips: IMG_8540, 8541, 8542, 8544; boxes at left 64/358/652/946, top 168, 274x356) -->
 <section class="slide" data-n="4">
   <div class="bar"></div>
-  <div class="media"><img src="img/train.jpg" alt="Operator shows pizza to the camera"></div>
-  <div class="textcol" style="width:740px">
-    <div class="kick">Training · one click = one lesson</div>
-    <h2>Show it. <span class="y">Click it.</span><br>Boots learns.</h2>
-    <div class="cards">
-      <div class="card g"><div class="e">🍕</div><div><div class="w">Reward</div><div class="d">weakens KC→avoid for the active cells</div></div></div>
-      <div class="card r"><div class="e">🍊</div><div><div class="w">Punish</div><div class="d">weakens KC→approach for the active cells</div></div></div>
-      <div class="card b"><div class="e">🥤</div><div><div class="w">Neutral</div><div class="d">the cue to sit</div></div></div>
-    </div>
-    <p class="lead" style="font-size:20px;color:var(--dim)">Trained from the operator's own phone video.</p>
+  <div class="kick">The process · 4 steps</div>
+  <h2 style="font-size:46px">How we trained <span class="y">Boots</span></h2>
+  <div class="steps">
+    <div class="step" style="left:64px"><div class="sm"><img src="img/floor.jpg" alt="bare floor"></div><div class="sc"><b>1 · Floor</b>Show the empty floor: the brain learns "nothing here".</div></div>
+    <div class="step" style="left:358px"><div class="sm"><img src="img/train.jpg" alt="showing pizza"></div><div class="sc"><b>2 · Show + click</b>🍕 reward · 🍊 punish · 🥤 neutral. One click = one dopamine lesson; 12 shots each.</div></div>
+    <div class="step" style="left:652px"><div class="sm"><img src="img/pen.jpg" alt="the pen"></div><div class="sc"><b>3 · The pen</b>Boots works within ±1 ft of the centre.</div></div>
+    <div class="step" style="left:946px"><div class="sm"><img src="img/home.jpg" alt="BOOTS mat"></div><div class="sc"><b>4 · Home</b>The CRISPAI · BOOTS mat. An overhead camera walks him back.</div></div>
   </div>
-  <div class="foot withmedia"><span><b>CRISPAI Boots</b></span><span>4 / 8</span></div>
+  <div class="foot"><span><b>CRISPAI Boots</b></span><span>4 / 8</span></div>
 </section>
 
 <!-- 5 BEHAVIOURS + HOME (clip: IMG_8544) -->

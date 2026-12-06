@@ -18,10 +18,16 @@ W, H = 1920, 1080
 MEDIA_W = 608                                        # 405 css px * 1.5 -> right-hand media column
 
 # slide number -> (clip file, start seconds). Clips are portrait iPhone video; muted, narration on top.
+# Each entry: (clip, start s, x, y, w, h) in 1920x1080 output pixels (= css px * 1.5).
+RIGHT = (W - MEDIA_W, 0, MEDIA_W, H)                          # right-hand media column
+STEP = lambda i: (int((64 + i * 294) * 1.5), 252, 411, 534)   # slide-4 strip boxes (css 274x356 @ top 168)
 CLIPS = {
-    4: ("IMG_8541.mov", 12.0),   # operator trains: pizza / orange / cup
-    5: ("IMG_8544.mov", 0.0),   # Boots and his BOOTS mat
-    6: ("IMG_8542.mov", 2.0),   # the pen
+    4: [("IMG_8540.MOV", 3.0) + STEP(0),   # 1 floor background
+        ("IMG_8541.mov", 12.0) + STEP(1),  # 2 show + click
+        ("IMG_8542.mov", 2.0) + STEP(2),   # 3 the pen
+        ("IMG_8544.mov", 0.0) + STEP(3)],  # 4 home mat
+    5: [("IMG_8544.mov", 0.0) + RIGHT],    # Boots and his BOOTS mat (swap for a live-demo clip when one exists)
+    6: [("IMG_8542.mov", 2.0) + RIGHT],    # the pen
 }
 LEAD, TAIL = 0.35, 0.55          # silence before / after each slide's narration
 
@@ -94,12 +100,14 @@ def video(n, out_name):
         af = "[a0]adelay=%d:all=1,apad,atrim=0:%s,aformat=sample_rates=48000:channel_layouts=stereo[a]" % (int(LEAD * 1000), d)
         o = seg / ("s%02d.mp4" % k)
         if k in CLIPS:
-            clip, ss = CLIPS[k]
-            fc = ("[0:v]scale=%d:%d,setsar=1[bg];[1:v]scale=%d:%d:force_original_aspect_ratio=increase,"
-                  "crop=%d:%d,setsar=1[cl];[bg][cl]overlay=%d:0,fps=30[v];[2:a]anull[a0];%s"
-                  % (W, H, MEDIA_W, H, MEDIA_W, H, W - MEDIA_W, af))
-            cmd = ["ffmpeg", "-v", "error", "-y", "-loop", "1", "-t", str(d), "-i", str(png),
-                   "-stream_loop", "-1", "-ss", str(ss), "-i", str(VID / clip), "-i", str(aud),
+            ins, parts, last = [], ["[0:v]scale=%d:%d,setsar=1[b0]" % (W, H)], "b0"
+            for j, (clip, ss, x, y, w, h) in enumerate(CLIPS[k], 1):
+                ins += ["-stream_loop", "-1", "-ss", str(ss), "-i", str(VID / clip)]
+                parts.append("[%d:v]scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,setsar=1[c%d]" % (j, w, h, w, h, j))
+                parts.append("[%s][c%d]overlay=%d:%d[b%d]" % (last, j, x, y, j)); last = "b%d" % j
+            na = len(CLIPS[k]) + 1
+            fc = ";".join(parts) + ";[%s]fps=30[v];[%d:a]anull[a0];%s" % (last, na, af)
+            cmd = ["ffmpeg", "-v", "error", "-y", "-loop", "1", "-t", str(d), "-i", str(png)] + ins + ["-i", str(aud),
                    "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", str(d)] + enc + [str(o)]
         else:
             fc = "[0:v]scale=%d:%d,setsar=1,fps=30[v];[1:a]anull[a0];%s" % (W, H, af)
@@ -107,7 +115,7 @@ def video(n, out_name):
                    "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", str(d)] + enc + [str(o)]
         sh(cmd)
         timings.append("slide %d  %d:%05.2f-%d:%05.2f  (%.1fs)%s" % (k, t // 60, t % 60, (t + d) // 60, (t + d) % 60, d,
-                       "  clip " + CLIPS[k][0] if k in CLIPS else ""))
+                       "  clips " + ",".join(c[0] for c in CLIPS[k]) if k in CLIPS else ""))
         t += d; lst.append("file '%s'" % o)
     (seg / "list.txt").write_text("\n".join(lst) + "\n")
     final = P / out_name
