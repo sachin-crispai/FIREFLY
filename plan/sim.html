@@ -2,9 +2,9 @@
 <title>CRISPAI Boots — simulation (real camera, virtual dog)</title>
 <style>
 body{margin:0;background:#0b0f1a;color:#e8ecf8;font:20px/1.4 system-ui,-apple-system,sans-serif}
-.wrap{display:flex;gap:20px;padding:18px;flex-wrap:wrap;justify-content:center}
+.wrap{display:flex;gap:24px;padding:18px;flex-wrap:nowrap;justify-content:center;align-items:flex-start}
 h1{margin:0 0 4px;font-size:30px}.sub{color:#94a3b8;font-size:16px}
-#stage{position:relative;width:560px;height:820px;border-radius:18px;overflow:hidden;border:4px solid #334155;
+#stage{position:relative;height:calc(100vh - 120px);width:calc((100vh - 120px)*.72);min-height:560px;min-width:400px;border-radius:18px;overflow:hidden;border:4px solid #334155;
  background:url(sim-floor.jpg) center/cover}
 #wall{position:absolute;left:0;right:0;top:0;height:46px;background:repeating-linear-gradient(90deg,#9a7b6a 0 60px,#8a6b5a 60px 64px);border-bottom:4px solid #222}
 #wall b{position:absolute;left:12px;top:10px;color:#fff;font-size:15px;text-shadow:0 1px 2px #000}
@@ -26,7 +26,7 @@ h1{margin:0 0 4px;font-size:30px}.sub{color:#94a3b8;font-size:16px}
 .sit img{transform:scaleY(.78) translateY(16px);filter:brightness(.92)}
 .walk img{animation:walk .22s linear infinite alternate}@keyframes walk{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
 .rest img{filter:grayscale(.6) brightness(.7)}
-#side{width:420px;display:flex;flex-direction:column;gap:14px}
+#side{width:440px;flex:none;margin-top:70px;display:flex;flex-direction:column;gap:14px}
 .box{background:#111827;border:2px solid #334155;border-radius:16px;padding:14px 18px}
 #cam{width:100%;border-radius:12px;image-rendering:pixelated;background:#000;min-height:200px}
 #dec{font:900 46px system-ui}.ok{color:#4ade80}.bad{color:#f87171}.mid{color:#fbbf24}
@@ -34,20 +34,20 @@ h1{margin:0 0 4px;font-size:30px}.sub{color:#94a3b8;font-size:16px}
 button{font:700 20px system-ui;padding:12px 16px;border-radius:12px;border:0;cursor:pointer;background:#1e293b;color:#e8ecf8;margin:3px}
 .go{background:#15803d}.stop{background:#b91c1c}.pz{background:#15803d}.or{background:#c2410c}.cu{background:#a16207}
 #log{font:14px ui-monospace,monospace;color:#94a3b8;max-height:150px;overflow:auto}
-#kennel{position:absolute;width:150px;height:120px;transform:translate(-50%,-50%);z-index:2}
+#kennel{position:absolute;width:150px;height:120px;transform:translate(-50%,-50%) scale(1.5);z-index:2}
 #kennel .roof{position:absolute;left:-10px;top:0;width:0;height:0;border-left:85px solid transparent;border-right:85px solid transparent;border-bottom:55px solid #b45309}
 #kennel .body{position:absolute;left:5px;top:52px;width:140px;height:68px;background:#d97706;border:3px solid #7c2d12;border-radius:4px}
 #kennel .door{position:absolute;left:50px;top:12px;width:40px;height:56px;background:#1c1917;border-radius:20px 20px 0 0}
 #kennel .sign{position:absolute;left:50%;top:-24px;transform:translateX(-50%);background:#fff;color:#c0262d;font:800 18px "Marker Felt",system-ui;padding:0 10px;border-radius:5px;border:2px solid #ca8a04;white-space:nowrap}
-#bigpz{position:absolute;width:150px;transform:translate(-50%,-50%);z-index:2;font-size:110px;line-height:1;text-align:center;filter:drop-shadow(0 6px 8px #000a);transition:transform .3s}
+#bigpz{position:absolute;width:220px;transform:translate(-50%,-50%);z-index:2;font-size:160px;line-height:1;text-align:center;filter:drop-shadow(0 6px 8px #000a);transition:transform .3s}
 #bigpz.bite{animation:bite .3s steps(2) infinite}@keyframes bite{50%{transform:translate(-50%,-50%) scale(.93) rotate(-4deg)}}
-#basket{position:absolute;width:190px;height:110px;transform:translate(-50%,-50%);z-index:6;border-radius:12px 12px 60px 60px;
+#basket{position:absolute;width:260px;height:140px;transform:translate(-50%,-50%);z-index:6;border-radius:12px 12px 60px 60px;
  background:repeating-linear-gradient(45deg,#a16207 0 10px,#854d0e 10px 20px),#a16207;border:5px solid #713f12;box-shadow:0 8px 14px #000a}
 #basket:before{content:"";position:absolute;left:30px;right:30px;top:-46px;height:60px;border:6px solid #713f12;border-bottom:0;border-radius:60px 60px 0 0}
 #basket span{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#fde68a;font:800 15px system-ui;text-shadow:0 1px 2px #000}
-#dog2{position:absolute;width:120px;transform:translate(-50%,-50%);z-index:5}
-#dog2 img{width:120px;border-radius:14px;border:4px solid #fbbf24;box-shadow:0 6px 18px #000a;display:block;transition:transform .2s}
-#dog2 .tag{position:absolute;left:50%;transform:translateX(-50%);top:-32px;white-space:nowrap;background:#0f172a;border:2px solid #fbbf24;border-radius:10px;padding:2px 10px;font:800 15px system-ui}
+#dog2{position:absolute;width:170px;transform:translate(-50%,-50%);z-index:5}
+#dog2 img{width:170px;border-radius:14px;border:4px solid #fbbf24;box-shadow:0 6px 18px #000a;display:block;transition:transform .2s}
+#dog2 .tag{position:absolute;left:50%;transform:translateX(-50%);top:-40px;white-space:nowrap;background:#0f172a;border:2px solid #fbbf24;border-radius:10px;padding:3px 12px;font:800 20px system-ui}
 #dog2 .fx{position:absolute;right:-30px;top:-10px;font-size:34px}
 #dog2.eat img{animation:eat .25s ease-in-out infinite alternate}@keyframes eat{to{transform:translateY(-8px) rotate(6deg)}}
 #dog2.hide{z-index:4}#dog2.hide img{animation:shiver .12s linear infinite alternate;filter:brightness(.85)}@keyframes shiver{to{transform:translateX(3px)}}
