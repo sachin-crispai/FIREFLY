@@ -34,14 +34,33 @@ h1{margin:0 0 4px;font-size:30px}.sub{color:#94a3b8;font-size:16px}
 button{font:700 20px system-ui;padding:12px 16px;border-radius:12px;border:0;cursor:pointer;background:#1e293b;color:#e8ecf8;margin:3px}
 .go{background:#15803d}.stop{background:#b91c1c}.pz{background:#15803d}.or{background:#c2410c}.cu{background:#a16207}
 #log{font:14px ui-monospace,monospace;color:#94a3b8;max-height:150px;overflow:auto}
+#kennel{position:absolute;width:150px;height:120px;transform:translate(-50%,-50%);z-index:2}
+#kennel .roof{position:absolute;left:-10px;top:0;width:0;height:0;border-left:85px solid transparent;border-right:85px solid transparent;border-bottom:55px solid #b45309}
+#kennel .body{position:absolute;left:5px;top:52px;width:140px;height:68px;background:#d97706;border:3px solid #7c2d12;border-radius:4px}
+#kennel .door{position:absolute;left:50px;top:12px;width:40px;height:56px;background:#1c1917;border-radius:20px 20px 0 0}
+#kennel .sign{position:absolute;left:50%;top:-24px;transform:translateX(-50%);background:#fff;color:#c0262d;font:800 18px "Marker Felt",system-ui;padding:0 10px;border-radius:5px;border:2px solid #ca8a04;white-space:nowrap}
+#bigpz{position:absolute;width:150px;transform:translate(-50%,-50%);z-index:2;font-size:110px;line-height:1;text-align:center;filter:drop-shadow(0 6px 8px #000a);transition:transform .3s}
+#bigpz.bite{animation:bite .3s steps(2) infinite}@keyframes bite{50%{transform:translate(-50%,-50%) scale(.93) rotate(-4deg)}}
+#basket{position:absolute;width:190px;height:110px;transform:translate(-50%,-50%);z-index:6;border-radius:12px 12px 60px 60px;
+ background:repeating-linear-gradient(45deg,#a16207 0 10px,#854d0e 10px 20px),#a16207;border:5px solid #713f12;box-shadow:0 8px 14px #000a}
+#basket:before{content:"";position:absolute;left:30px;right:30px;top:-46px;height:60px;border:6px solid #713f12;border-bottom:0;border-radius:60px 60px 0 0}
+#basket span{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#fde68a;font:800 15px system-ui;text-shadow:0 1px 2px #000}
+#dog2{position:absolute;width:120px;transform:translate(-50%,-50%);z-index:5}
+#dog2 img{width:120px;border-radius:14px;border:4px solid #fbbf24;box-shadow:0 6px 18px #000a;display:block;transition:transform .2s}
+#dog2 .tag{position:absolute;left:50%;transform:translateX(-50%);top:-32px;white-space:nowrap;background:#0f172a;border:2px solid #fbbf24;border-radius:10px;padding:2px 10px;font:800 15px system-ui}
+#dog2 .fx{position:absolute;right:-30px;top:-10px;font-size:34px}
+#dog2.eat img{animation:eat .25s ease-in-out infinite alternate}@keyframes eat{to{transform:translateY(-8px) rotate(6deg)}}
+#dog2.hide{z-index:4}#dog2.hide img{animation:shiver .12s linear infinite alternate;filter:brightness(.85)}@keyframes shiver{to{transform:translateX(3px)}}
+#dog2.sit img{transform:scaleY(.75) translateY(18px)}
+#dog2.happy img{animation:hop .4s ease-in-out infinite alternate}@keyframes hop{to{transform:translateY(-10px)}}
 </style></head><body>
 <div class="wrap">
- <div><h1>🐶 CRISPAI Boots — simulation</h1><div class="sub">real camera input → fly mushroom-body brain → <b>virtual Boots</b> in the pen (no battery needed) · <a href="progress.html" style="color:#7dd3fc">display page</a></div>
+ <div><h1>🐶 CRISPAI Boots — simulation</h1><div class="sub">real camera → fly mushroom-body brain → <b>virtual Boots</b>: 🍕 jumps ahead to eat · 🍊 hides in the basket · 🥤 sits · nothing → happy circles round his kennel · <a href="progress.html" style="color:#7dd3fc">display page</a></div>
   <div id="stage" style="margin-top:10px">
    <div id="wall"><b>wall</b></div>
    <div id="suit"><div class="o" id="o_pz" style="top:90px">🍕</div><div class="o" id="o_cu" style="top:300px">🥤</div><div class="o" id="o_or" style="top:510px">🍊</div>
     <div style="position:absolute;bottom:70px;left:0;right:0;text-align:center;color:#94a3b8;font-size:14px">suitcase</div></div>
-   <div id="lane"></div>
+   
    <div id="pack">backpack · back edge</div>
   </div></div>
  <div id="side">
@@ -56,20 +75,48 @@ button{font:700 20px system-ui;padding:12px 16px;border-radius:12px;border:0;cur
 </div>
 <script>
 const T='http://127.0.0.1:8811',$=id=>document.getElementById(id);
-const lane=$('lane'),H=()=>lane.clientHeight,Y=p=>H()/2-p*(H()/2-70)/4;   // + = toward the suitcase objects (up)
-for(let p=-4;p<=4;p++){const d=document.createElement('div');d.className='tick';d.style.top=Y(p)+'px';d.innerHTML=`<span>${p>0?'+':''}${p}</span>`;lane.appendChild(d)}
-lane.insertAdjacentHTML('beforeend',`<div id="mat" style="top:${Y(0)}px"><small>CRISPAI</small>BOOTS</div><div id="dog" class="rest" style="top:${Y(0)}px"><div class="tag" id="tag">Boots</div><img src="sim-boots.jpg" alt="Boots"></div>`);
+const st=$('stage');
+const W=()=>st.clientWidth-120, Hh=()=>st.clientHeight;      // play area left of the suitcase
+st.insertAdjacentHTML('beforeend',`<div id="bigpz">🍕</div><div id="kennel"><div class="sign">BOOTS</div><div class="roof"></div><div class="body"><div class="door"></div></div></div>
+<div id="basket"><span>hiding basket</span></div><div id="dog2" class="happy"><div class="tag" id="tag2">Boots</div><img src="sim-boots.jpg" alt="Boots"><div class="fx" id="fx"></div></div>`);
+function place(){const w=W(),h=Hh();
+ Object.assign($('bigpz').style,{left:w*.62+'px',top:h*.17+'px'});
+ Object.assign($('kennel').style,{left:w*.42+'px',top:h*.50+'px'});
+ Object.assign($('basket').style,{left:w*.42+'px',top:h*.86+'px'})}
+place();addEventListener('resize',place);
+const dog={x:0,y:0,a:0,mode:'happy'};let want='none',seen='none',seenT=0;
+const SPOT={eat:()=>[W()*.50,Hh()*.25],hide:()=>[W()*.42,Hh()*.80],sit:()=>[W()*.42,Hh()*.66]};
+const TXT={happy:'happy · circling his kennel 🐾',eat:'yum! eating the pizza 😋',hide:'hiding in the basket 🙈',sit:'sitting on his mat 🥤'};
+const FX={happy:'💛',eat:'😋',hide:'🙈',sit:''};
+function frame(){const w=W(),h=Hh();let tx,ty;
+ if(dog.mode==='happy'){dog.a+=0.022;const cx=w*.42,cy=h*.50;tx=cx+Math.cos(dog.a)*w*.30;ty=cy+Math.sin(dog.a)*h*.17}
+ else [tx,ty]=SPOT[dog.mode]();
+ const k=dog.mode==='happy'?0.12:(dog.mode==='eat'?0.10:0.09);           // pizza: jumps ahead fast
+ dog.x+= (tx-dog.x)*k; dog.y+=(ty-dog.y)*k;
+ const d=$('dog2');d.style.left=dog.x+'px';d.style.top=dog.y+'px';
+ const near=Math.hypot(tx-dog.x,ty-dog.y)<25;
+ d.className=dog.mode==='happy'?'happy':(near?dog.mode:'happy');
+ $('bigpz').className=dog.mode==='eat'&&near?'bite':'';
+ $('tag2').textContent='Boots · '+(near||dog.mode==='happy'?TXT[dog.mode]:(dog.mode==='eat'?'jumping ahead to the pizza!':dog.mode==='hide'?'running to hide!':'going to his mat'));
+ $('fx').textContent=near||dog.mode==='happy'?FX[dog.mode]:'💨';
+ requestAnimationFrame(frame)}
+dog.x=W()*.42+W()*.30;dog.y=Hh()*.50;frame();
+function setMode(dec){                                                  // brain decision → behaviour (needs ~0.6 s agreement)
+ if(dec!==seen){seen=dec;seenT=Date.now();return}
+ if(Date.now()-seenT<600)return;
+ const m={approach:'eat',avoid:'hide',sit:'sit'}[dec]||'happy';
+ if(m!==dog.mode){dog.mode=m;L('Boots → '+TXT[m])}}
 const L=m=>{$('log').innerHTML=new Date().toLocaleTimeString()+' '+m+'<br>'+$('log').innerHTML};
 async function P(path){try{return await (await fetch(T+path,{method:'POST'})).json()}catch(e){L('trainer not reachable');}}
 $('sim').onclick=async()=>{const r=await P('/arm?on=1&sim=1');L('simulation '+(r&&r.armed?'ON — camera drives virtual Boots':'failed'))};
 $('simoff').onclick=async()=>{await P('/arm?on=0&sim=1');L('simulation stopped')};
-document.querySelectorAll('[data-k]').forEach(b=>b.onclick=async()=>{const r=await P('/do?kind='+b.dataset.k);L(b.textContent+(r&&r.ok===false?' — '+(r.error||'busy'):''))});
+let MANUAL=null;
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=async()=>{MANUAL={d:{reward:'approach',punish:'avoid',neutral:'sit',center:'none'}[b.dataset.k],t:Date.now()};const r=await P('/do?kind='+b.dataset.k);L(b.textContent+(r&&r.ok===false?' — '+(r.error||'busy'):''))});
 let lastAnim='',lastActed=0;
 const CLS={wkF:'walk',bkF:'walk',wh:'dance',chr:'dance',hi:'dance',jmp:'jump',hu:'jump',ck:'jump',sit:'sit',rest:'rest',stand:''};
 const TAG={wkF:'walking forward',bkF:'backing away',wh:'dancing 💃',chr:'dancing 💃',hi:'dancing 💃',jmp:'“no!” 🙅',hu:'“no!” 🙅',ck:'“no!” 🙅',sit:'sitting',rest:'resting',stand:'standing'};
 async function tick(){try{const r=await (await fetch(T+'/state')).json();
- $('dog').style.top=Y(Math.max(-4,Math.min(4,r.pos||0)))+'px';
- const a=r.anim||'rest';$('dog').className=CLS[a]??'';$('tag').textContent='Boots · '+(TAG[a]||a)+' · '+((r.pos>0?'+':'')+(r.pos||0));
+ if(MANUAL&&Date.now()-MANUAL.t<4000)setMode(MANUAL.d),seen=MANUAL.d,seenT=0;else{MANUAL=null;setMode(r.decision)}
  const m={approach:['🍕 APPROACH','ok'],avoid:['🍊 AVOID','bad'],sit:['🥤 SIT','mid'],none:['· empty pen ·','']}[r.decision]||['—',''];
  $('dec').textContent=m[0];$('dec').className=m[1];
  const w=Math.max(-1,Math.min(1,r.drive||0))*50;$('bar').style.left=(w<0?50+w:50)+'%';$('bar').style.width=Math.abs(w)+'%';
