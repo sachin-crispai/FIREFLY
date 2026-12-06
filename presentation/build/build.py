@@ -91,7 +91,7 @@ def audio_for(k):
 
 def video(n, out_name):
     seg = P / "build" / "seg"; seg.mkdir(parents=True, exist_ok=True)
-    enc = ["-c:v", "libx264", "-preset", "medium", "-crf", "22", "-pix_fmt", "yuv420p", "-r", "30",
+    enc = ["-c:v", "libx264", "-preset", "medium", "-crf", "25", "-pix_fmt", "yuv420p", "-r", "30",
            "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2"]
     lst, t, timings = [], 0.0, []
     for k in range(1, n + 1):
