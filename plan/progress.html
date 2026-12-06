@@ -28,7 +28,7 @@ img.x{width:100%;max-width:320px;border-radius:10px;image-rendering:pixelated}
 .bl{font:800 24px var(--sans,system-ui);white-space:nowrap}.bbar{flex:1;height:34px;background:#1e293b;border-radius:10px;overflow:hidden;border:2px solid #475569}
 .bbar i{display:block;height:100%;width:0;background:#4ade80;transition:width .5s}.bvt{font:800 30px var(--mono,monospace);min-width:230px;text-align:right}
 </style></head><body><div class="wrap">
-<div class="top"><img src="boots.jpg" alt="Boots" style="height:150px;border-radius:16px;border:3px solid #fbbf24"><div><h1>🪰 CRISPAI Boots — where we are</h1><div class="sub">Display plane · updates itself every 3 s · <a href="../STATUS.html">← dashboard</a> · <a href="boots-redbook.html" style="color:#f87171;font-weight:700">🔴 Red Book</a> · GPU / jobs live on the <a href="/control">control plane</a></div></div>
+<div class="top"><img src="boots.jpg" alt="Boots" style="height:150px;border-radius:16px;border:3px solid #fbbf24"><div><h1>🪰 CRISPAI Boots — where we are</h1><div class="sub">Display plane · updates itself every 3 s · <a href="../STATUS.html">← dashboard</a> · <a href="sim.html" style="color:#4ade80;font-weight:700">🎮 Simulation</a> · <a href="boots-redbook.html" style="color:#f87171;font-weight:700">🔴 Red Book</a> · GPU / jobs live on the <a href="/control">control plane</a></div></div>
 <div><div class="sub">to deadline 16:00</div><div id="cd">—</div></div></div>
 
 <div class="bat" id="bat"><div class="bl">🔋 Boots' battery</div><div class="bbar"><i id="bfill"></i></div><div><div id="bv" class="bvt">—</div><div id="btr" class="sub" style="text-align:right">—</div></div></div>
@@ -48,7 +48,7 @@ img.x{width:100%;max-width:320px;border-radius:10px;image-rendering:pixelated}
 <div class="ctl" style="margin-top:10px"><button id="d_sc">🎯 Set BOOTS home here<br><small>Boots on his BOOTS mat</small></button>
  <span class="btn" style="background:#0f172a">step <button id="s_m" style="padding:4px 12px">−</button> <b id="s_v">0.50</b> s <button id="s_p" style="padding:4px 12px">+</button><br><small>4 steps should ≈ 1 foot</small></span></div>
 
-<h2>🐶 Behaviour</h2>
+<h2>🐶 Behaviour <button id="autob" style="font:700 16px system-ui;padding:6px 14px;border-radius:10px;border:0;background:#334155;color:#fff;cursor:pointer">📷 Camera drives: OFF</button></h2>
 <div class="ctl">
  <button id="d_rw" class="pz big3">🐶 Happy / Reward dog<br><small>goes forward + dances</small></button>
  <button id="d_nt" class="cu big3">🥤 Neutral dog<br><small>sits down</small></button>
@@ -104,7 +104,8 @@ $('b_arm').onclick=async()=>{const r=await P('/arm?on='+(armed?0:1),armed?'disar
 for(const [id,k,m] of [['n_f','nudge_f','⬆ front'],['n_b','nudge_b','⬇ back'],['n_l','nudge_l','⟲ left'],['n_r','nudge_r','⟳ right'],['d_rw','reward','🐶 happy dog'],['d_nt','neutral','🥤 neutral dog'],['d_pn','punish','🍊 punish dog'],['d_ct','center','↩ back to centre'],['d_sc','setcenter','🎯 centre set']])
  $(id).onclick=()=>P('/do?kind='+k,m);
 function track(pos){$('track').innerHTML=[-4,-3,-2,-1,0,1,2,3,4].map(i=>`<div class="${i==pos?'on':''} ${i==0?'c':''}">${i>0?'+':''}${i}</div>`).join('');$('posv').textContent='position '+(pos>0?'+':'')+pos+'  (−4 … +4)'}
-track(0);let stepS=0.5;
+track(0);let stepS=0.5,autoOn=false;
+$('autob').onclick=async()=>{const r=await P('/set?auto='+(autoOn?0:1),'camera drives');if(r){autoOn=r.auto;$('autob').textContent='📷 Camera drives: '+(autoOn?'ON':'OFF');$('autob').style.background=autoOn?'#15803d':'#334155'}};
 async function setStep(v){const r=await P('/set?step_s='+v.toFixed(2),'step length');if(r){stepS=r.step_s;$('s_v').textContent=stepS.toFixed(2)}}
 $('s_m').onclick=()=>setStep(stepS-0.05);$('s_p').onclick=()=>setStep(stepS+0.05);
 load();live();setInterval(load,3000);setInterval(live,1500);setInterval(tick,1000);

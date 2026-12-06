@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRISPAI Boots — simulation (real camera, virtual dog)</title>
+<style>
+body{margin:0;background:#0b0f1a;color:#e8ecf8;font:20px/1.4 system-ui,-apple-system,sans-serif}
+.wrap{display:flex;gap:20px;padding:18px;flex-wrap:wrap;justify-content:center}
+h1{margin:0 0 4px;font-size:30px}.sub{color:#94a3b8;font-size:16px}
+#stage{position:relative;width:560px;height:820px;border-radius:18px;overflow:hidden;border:4px solid #334155;
+ background:url(sim-floor.jpg) center/cover}
+#wall{position:absolute;left:0;right:0;top:0;height:46px;background:repeating-linear-gradient(90deg,#9a7b6a 0 60px,#8a6b5a 60px 64px);border-bottom:4px solid #222}
+#wall b{position:absolute;left:12px;top:10px;color:#fff;font-size:15px;text-shadow:0 1px 2px #000}
+#suit{position:absolute;right:0;top:46px;bottom:0;width:120px;background:linear-gradient(90deg,#1b1b1f,#2b2b31);border-left:3px solid #000}
+#suit .o{position:absolute;left:18px;width:84px;height:84px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:52px;background:#ffffff18;transition:all .3s}
+#suit .o.on{background:#fbbf24;box-shadow:0 0 30px #fbbf24;transform:scale(1.12)}
+#pack{position:absolute;left:0;right:120px;bottom:0;height:56px;background:linear-gradient(#333a,#111d);display:flex;align-items:center;justify-content:center;color:#cbd5e1;font-size:15px}
+#lane{position:absolute;left:150px;width:160px;top:90px;bottom:80px}
+.tick{position:absolute;left:-60px;width:280px;border-top:2px dashed #ffffff40;font:700 15px ui-monospace,monospace;color:#ffffffb0}
+.tick span{position:absolute;left:-4px;top:-10px;background:#0008;padding:0 5px;border-radius:5px}
+#mat{position:absolute;left:-10px;width:180px;height:120px;background:#fff;border-radius:6px;transform:translateY(-50%) rotate(-4deg);box-shadow:0 4px 12px #0008;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;color:#c0262d;font:800 34px "Marker Felt",system-ui}
+#mat small{font:700 14px system-ui;color:#1d4ed8;background:#fde68a;border:2px solid #ca8a04;border-radius:6px;padding:1px 6px;margin-bottom:4px}
+#dog{position:absolute;left:10px;width:140px;transform:translateY(-50%);transition:top 1.1s ease-in-out;z-index:5}
+#dog img{width:140px;border-radius:16px;border:4px solid #fbbf24;box-shadow:0 6px 18px #000a;display:block}
+#dog .tag{position:absolute;left:50%;transform:translateX(-50%);top:-34px;white-space:nowrap;background:#0f172a;border:2px solid #fbbf24;border-radius:10px;padding:2px 10px;font:800 16px system-ui}
+.dance img{animation:dance .35s ease-in-out infinite alternate}@keyframes dance{from{transform:rotate(-10deg)}to{transform:rotate(10deg) translateY(-6px)}}
+.jump img{animation:jump .45s ease-out 3}@keyframes jump{0%{transform:translateY(0)}50%{transform:translateY(-40px) scale(1.08)}100%{transform:translateY(0)}}
+.sit img{transform:scaleY(.78) translateY(16px);filter:brightness(.92)}
+.walk img{animation:walk .22s linear infinite alternate}@keyframes walk{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+.rest img{filter:grayscale(.6) brightness(.7)}
+#side{width:420px;display:flex;flex-direction:column;gap:14px}
+.box{background:#111827;border:2px solid #334155;border-radius:16px;padding:14px 18px}
+#cam{width:100%;border-radius:12px;image-rendering:pixelated;background:#000;min-height:200px}
+#dec{font:900 46px system-ui}.ok{color:#4ade80}.bad{color:#f87171}.mid{color:#fbbf24}
+.bar{height:18px;background:#1e293b;border-radius:9px;position:relative;margin-top:8px}.bar i{position:absolute;top:0;bottom:0;left:50%;background:#38bdf8;border-radius:9px}
+button{font:700 20px system-ui;padding:12px 16px;border-radius:12px;border:0;cursor:pointer;background:#1e293b;color:#e8ecf8;margin:3px}
+.go{background:#15803d}.stop{background:#b91c1c}.pz{background:#15803d}.or{background:#c2410c}.cu{background:#a16207}
+#log{font:14px ui-monospace,monospace;color:#94a3b8;max-height:150px;overflow:auto}
+</style></head><body>
+<div class="wrap">
+ <div><h1>🐶 CRISPAI Boots — simulation</h1><div class="sub">real camera input → fly mushroom-body brain → <b>virtual Boots</b> in the pen (no battery needed) · <a href="progress.html" style="color:#7dd3fc">display page</a></div>
+  <div id="stage" style="margin-top:10px">
+   <div id="wall"><b>wall</b></div>
+   <div id="suit"><div class="o" id="o_pz" style="top:90px">🍕</div><div class="o" id="o_cu" style="top:300px">🥤</div><div class="o" id="o_or" style="top:510px">🍊</div>
+    <div style="position:absolute;bottom:70px;left:0;right:0;text-align:center;color:#94a3b8;font-size:14px">suitcase</div></div>
+   <div id="lane"></div>
+   <div id="pack">backpack · back edge</div>
+  </div></div>
+ <div id="side">
+  <div class="box"><button id="sim" class="go">▶ Start simulation</button><button id="simoff" class="stop">■ Stop</button>
+   <div class="sub" id="st" style="margin-top:6px">—</div></div>
+  <div class="box"><div class="sub">📷 dog camera (real, XIAO over Bluetooth)</div><img id="cam" alt="no camera picture"></div>
+  <div class="box"><div class="sub">brain decision (MBON approach − avoid)</div><div id="dec">—</div><div class="bar"><i id="bar"></i></div><div class="sub" id="nums"></div></div>
+  <div class="box"><div class="sub">or press (same commands as the real dog)</div>
+   <button class="pz" data-k="reward">🐶 Happy</button><button class="cu" data-k="neutral">🥤 Neutral</button><button class="or" data-k="punish">🍊 Punish</button><button data-k="center">🏠 BOOTS</button></div>
+  <div class="box"><div id="log"></div></div>
+ </div>
+</div>
+<script>
+const T='http://127.0.0.1:8811',$=id=>document.getElementById(id);
+const lane=$('lane'),H=()=>lane.clientHeight,Y=p=>H()/2-p*(H()/2-70)/4;   // + = toward the suitcase objects (up)
+for(let p=-4;p<=4;p++){const d=document.createElement('div');d.className='tick';d.style.top=Y(p)+'px';d.innerHTML=`<span>${p>0?'+':''}${p}</span>`;lane.appendChild(d)}
+lane.insertAdjacentHTML('beforeend',`<div id="mat" style="top:${Y(0)}px"><small>CRISPAI</small>BOOTS</div><div id="dog" class="rest" style="top:${Y(0)}px"><div class="tag" id="tag">Boots</div><img src="sim-boots.jpg" alt="Boots"></div>`);
+const L=m=>{$('log').innerHTML=new Date().toLocaleTimeString()+' '+m+'<br>'+$('log').innerHTML};
+async function P(path){try{return await (await fetch(T+path,{method:'POST'})).json()}catch(e){L('trainer not reachable');}}
+$('sim').onclick=async()=>{const r=await P('/arm?on=1&sim=1');L('simulation '+(r&&r.armed?'ON — camera drives virtual Boots':'failed'))};
+$('simoff').onclick=async()=>{await P('/arm?on=0&sim=1');L('simulation stopped')};
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=async()=>{const r=await P('/do?kind='+b.dataset.k);L(b.textContent+(r&&r.ok===false?' — '+(r.error||'busy'):''))});
+let lastAnim='',lastActed=0;
+const CLS={wkF:'walk',bkF:'walk',wh:'dance',chr:'dance',hi:'dance',jmp:'jump',hu:'jump',ck:'jump',sit:'sit',rest:'rest',stand:''};
+const TAG={wkF:'walking forward',bkF:'backing away',wh:'dancing 💃',chr:'dancing 💃',hi:'dancing 💃',jmp:'“no!” 🙅',hu:'“no!” 🙅',ck:'“no!” 🙅',sit:'sitting',rest:'resting',stand:'standing'};
+async function tick(){try{const r=await (await fetch(T+'/state')).json();
+ $('dog').style.top=Y(Math.max(-4,Math.min(4,r.pos||0)))+'px';
+ const a=r.anim||'rest';$('dog').className=CLS[a]??'';$('tag').textContent='Boots · '+(TAG[a]||a)+' · '+((r.pos>0?'+':'')+(r.pos||0));
+ const m={approach:['🍕 APPROACH','ok'],avoid:['🍊 AVOID','bad'],sit:['🥤 SIT','mid'],none:['· empty pen ·','']}[r.decision]||['—',''];
+ $('dec').textContent=m[0];$('dec').className=m[1];
+ const w=Math.max(-1,Math.min(1,r.drive||0))*50;$('bar').style.left=(w<0?50+w:50)+'%';$('bar').style.width=Math.abs(w)+'%';
+ $('nums').textContent=`drive ${(+r.drive).toFixed(2)} · camera drives: ${r.auto?'ON':'off'}`;
+ $('o_pz').classList.toggle('on',r.decision=='approach');$('o_or').classList.toggle('on',r.decision=='avoid');$('o_cu').classList.toggle('on',r.decision=='sit');
+ $('st').textContent=r.sim?'▶ SIMULATION running — show 🍕 🥤 🍊 to the camera':(r.armed?'⚠ REAL dog is armed ('+r.dog+')':'stopped');
+ if(r.acted&&r.acted!==lastActed){lastActed=r.acted;L('brain → '+r.acted)}
+ if(r.xiao_age!=null)$('cam').src=T+'/xiao.jpg?'+Date.now();
+}catch(e){$('st').textContent='trainer not reachable'}}
+setInterval(tick,300);tick();
+</script></body></html>

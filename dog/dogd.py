@@ -27,6 +27,8 @@ LOG = ROOT / "results/dog-commands.jsonl"
 
 a = argparse.ArgumentParser()
 a.add_argument("--port"); a.add_argument("--http", type=int, default=8812); a.add_argument("--mock", action="store_true")
+a.add_argument("--imu-hz", type=float, default=8.0, help="0 = no IMU polling (frees the line for moves)")
+a.add_argument("--expect", help="firmware version our dog reports (e.g. B10_260717) — refuse any other robot")
 a.add_argument("--ble", help="Bluetooth name, e.g. Bittle61_SSP (our dog) — no USB cable needed")
 O = a.parse_args()
 
@@ -95,9 +97,13 @@ def connect() -> None:
         try:
             b = Bittle(open_transport(mock=O.mock, port=port, ble=O.ble))
             b.connect()
+            if O.expect and b.version != O.expect:      # wrong robot (BLE names can collide) — never drive it
+                try: b.close(rest=False)
+                except Exception: pass
+                raise RuntimeError(f"connected robot reports {b.model} {b.version}, not {O.expect} — NOT our dog, disconnected")
             S["exclusive"] = O.mock or bool(O.ble) or lock_exclusive(b)   # BLE: one central at a time anyway
             b.add_sample_listener(on_imu)
-            b.poll_imu(rate_hz=8)
+            if O.imu_hz > 0: b.poll_imu(rate_hz=O.imu_hz)
             bot = b
             S.update(connected=True, port=port or (f"BLE {O.ble}" if O.ble else "mock"), model=b.model, version=b.version, mode="idle", mode_since=time.time())
             if not O.mock: BUSY.parent.mkdir(exist_ok=True); BUSY.write_text(f"dogd {os.getpid()}\n")  # dogwatch pauses

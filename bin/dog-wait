@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# dog-wait — wait until Boots shows up (Bluetooth Bittle61_SSP, or the USB cable), then start dogd on it.
+cd "$(dirname "$0")/../flybrain" && unset VIRTUAL_ENV
+NAME="${1:-Bittle61_SSP}"
+while true; do
+  if ls /dev/cu.usbmodem* 2>/dev/null | grep -qv 'usbmodem[0-9]*$'; then
+    echo "$(date +%T) USB cable seen → dogd on USB"; exec uv run python ../dog/dogd.py --http 8812 --expect "${EXPECT:-B10_260717}"; fi
+  if FLYBRAIN_BLE_NO_HINT=1 timeout 15 .venv/bin/python -c "
+import asyncio,sys
+from bleak import BleakScanner
+d=asyncio.run(BleakScanner.find_device_by_name('$NAME',timeout=8)); sys.exit(0 if d else 1)"; then
+    echo "$(date +%T) $NAME advertising → dogd on Bluetooth"; FLYBRAIN_BLE_NO_HINT=1 exec uv run python ../dog/dogd.py --http 8812 --ble "$NAME" --expect "${EXPECT:-B10_260717}"; fi
+  echo "$(date +%T) waiting for $NAME (battery on? phone app disconnected?)"; sleep 3
+done

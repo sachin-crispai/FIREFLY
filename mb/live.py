@@ -185,6 +185,19 @@ def dog_xy():
     return np.array([xs.mean(), ys.mean()]), int(m.sum())
 
 
+class SimBot:
+    """A virtual Boots: same commands, no hardware — for the on-screen simulation (plan/sim.html)."""
+    where = "simulation"
+    def stand(self): ANIM.update(kind="stand", t=time.time())
+    def skill(self, name, wait=False):
+        ANIM.update(kind=name, t=time.time()); time.sleep(1.2 if wait else 0); return True
+    def rest(self): ANIM.update(kind="rest", t=time.time())
+    def close(self): pass
+
+
+ANIM = {"kind": "rest", "t": 0.0}
+
+
 class DogdBot:
     """The dog through dogd (dog/dogd.py, :8812) — it owns the dog (USB now, Bluetooth later); we send keyed ops."""
     URL = "http://127.0.0.1:8812"
@@ -219,8 +232,14 @@ class Dog:
         self.home_xy, self.fwd = None, None      # camera home (pixels) + pixels per forward step (learned)
         self.lock = threading.Lock()
 
-    def arm(self, on):
+    def arm(self, on, sim=False):
         with self.lock:
+            if on and sim:
+                if self.bot: self._arm(False)
+                self.bot, self.via, self.armed = SimBot(), "sim", True
+                self.bot.stand(); self.state = "SIMULATION (no hardware)"; return True
+            if not on and getattr(self, "via", "") == "sim":
+                self.bot, self.armed, self.state = None, False, "dry run"; ANIM.update(kind="rest", t=time.time()); return False
             return self._arm(on)
 
     def _arm(self, on):
@@ -360,6 +379,7 @@ FIELD_VIDEO = os.path.join(ROOT, "docket/videos/IMG_8542.mov")
 BRAIN = Brain(); DOG = Dog(O.dog or pick_dog_port(), O.walk_s, O.gap)
 STATE = {"decision": "sit", "streak": 0, "drive": 0.0, "frames": 0}
 LAST = {"out": None, "xiao": None, "xiao_t": 0.0}
+AUTO = {"on": False}        # camera drives the dog only when switched on (buttons always work)
 VH = {"h": [], "rc": 0.0}                               # battery voltage history (charge-rate trend)
 
 
@@ -378,15 +398,16 @@ def _tick(rgba):
     STATE["streak"] = STATE["streak"] + 1 if dec == STATE["decision"] else 1
     STATE.update(decision=dec, drive=d, frames=STATE["frames"] + 1)
     acted = None
-    if dec == "none" and DOG.armed and DOG.pos and STATE["streak"] >= O.home_frames:
+    if AUTO["on"] and dec == "none" and DOG.armed and DOG.pos and STATE["streak"] >= O.home_frames:
         if DOG.act("center"):                          # empty field for a while → walk back to the centre
             acted = "center"
-    if dec != "none" and STATE["streak"] >= O.stable:
+    if dec != "none" and STATE["streak"] >= O.stable and AUTO["on"]:
         kind = {"approach": "reward", "avoid": "punish", "sit": "neutral"}[dec]
         if DOG.act(kind):
             acted = kind
     out = {"drive": round(d, 3), "app": round(app, 3), "av": round(av, 3), "decision": dec, "acted": acted,
-           "streak": STATE["streak"], "armed": DOG.armed, "pos": DOG.pos, "busy": DOG.busy, "step_s": DOG.step_s,
+           "streak": STATE["streak"], "armed": DOG.armed, "pos": DOG.pos, "busy": DOG.busy, "step_s": DOG.step_s, "auto": AUTO["on"],
+           "sim": getattr(DOG, "via", "") == "sim", "anim": ANIM["kind"], "anim_age": round(time.time() - ANIM["t"], 2),
            "home": DOG.home_xy is not None, "axis": DOG.fwd is not None, "dog": DOG.state, "dog_port": DOG.port,
            "bg": len(BRAIN.bg), "shots": {k: sum(1 for *_, l in BRAIN.shots if l == k) for k in ("pizza", "orange", "cheese")}}
     LAST["out"] = out
@@ -464,8 +485,9 @@ class H(BaseHTTPRequestHandler):
         if u.path == "/xiao":                                   # mb/xiao_cam.py: the dog's own camera
             LAST["xiao"], LAST["xiao_t"] = body, time.time(); return self.send(200, {"ok": True})
         if u.path == "/set":
+            if "auto" in q: AUTO["on"] = q["auto"][0] == "1"
             if "step_s" in q: DOG.step_s = max(0.1, min(2.0, float(q["step_s"][0])))
-            return self.send(200, {"step_s": DOG.step_s, "limit_steps": DOG.LIMIT})
+            return self.send(200, {"step_s": DOG.step_s, "limit_steps": DOG.LIMIT, "auto": AUTO["on"]})
         if u.path == "/do":                                     # manual: Happy/Reward · Neutral · Punish · centre
             kind = q.get("kind", [""])[0]
             if kind not in ("reward", "punish", "neutral", "center", "setcenter", "nudge_f", "nudge_b", "nudge_l", "nudge_r"):
@@ -490,7 +512,8 @@ class H(BaseHTTPRequestHandler):
             BRAIN.reset(); k = load_video_brain(BRAIN) if q.get("video") else {}; BRAIN.save()
             log({"t": time.time(), "reset": True, **k}); return self.send(200, {"ok": True, **k})
         if u.path == "/arm":
-            on = q.get("on", ["0"])[0] == "1"; ok = DOG.arm(on)
+            on = q.get("on", ["0"])[0] == "1"; sim = q.get("sim", ["0"])[0] == "1"; ok = DOG.arm(on, sim)
+            if sim: AUTO["on"] = on                      # simulation = camera drives the virtual dog
             return self.send(200, {"armed": ok, "dog": DOG.state})
         self.send(400, {"error": "bad request"})
 
