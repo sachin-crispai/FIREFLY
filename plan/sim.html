@@ -45,7 +45,7 @@ button{font:700 20px system-ui;padding:12px 16px;border-radius:12px;border:0;cur
  background:repeating-linear-gradient(45deg,#a16207 0 10px,#854d0e 10px 20px),#a16207;border:5px solid #713f12;box-shadow:0 8px 14px #000a}
 #basket:before{content:"";position:absolute;left:30px;right:30px;top:-46px;height:60px;border:6px solid #713f12;border-bottom:0;border-radius:60px 60px 0 0}
 #basket span{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#fde68a;font:800 15px system-ui;text-shadow:0 1px 2px #000}
-#dog2{position:absolute;width:170px;transform:translate(-50%,-50%);z-index:5}
+#dog2{position:absolute;width:250px;transform:translate(-50%,-50%);z-index:5}
 #dog2 img{width:170px;border-radius:14px;border:4px solid #fbbf24;box-shadow:0 6px 18px #000a;display:block;transition:transform .2s}
 #dog2 .tag{position:absolute;left:50%;transform:translateX(-50%);top:-40px;white-space:nowrap;background:#0f172a;border:2px solid #fbbf24;border-radius:10px;padding:3px 12px;font:800 20px system-ui}
 #dog2 .fx{position:absolute;right:-30px;top:-10px;font-size:34px}
@@ -53,6 +53,23 @@ button{font:700 20px system-ui;padding:12px 16px;border-radius:12px;border:0;cur
 #dog2.hide{z-index:4}#dog2.hide img{animation:shiver .12s linear infinite alternate;filter:brightness(.85)}@keyframes shiver{to{transform:translateX(3px)}}
 #dog2.sit img{transform:scaleY(.75) translateY(18px)}
 #dog2.happy img{animation:hop .4s ease-in-out infinite alternate}@keyframes hop{to{transform:translateY(-10px)}}
+#plate{position:absolute;width:300px;height:300px;border-radius:50%;transform:translate(-50%,-50%);z-index:2;
+ background:radial-gradient(circle,#fff 0 55%,#e5e7eb 56% 62%,#fff 63% 70%,#d1d5db 71%);box-shadow:0 10px 22px #000b;display:flex;align-items:center;justify-content:center}
+#plate .pz{font-size:200px;line-height:1;filter:drop-shadow(0 4px 4px #0006)}#plate.bite .pz{animation:bite2 .3s steps(2) infinite}@keyframes bite2{50%{transform:scale(.9) rotate(-6deg)}}
+#mat2{position:absolute;width:210px;height:120px;transform:translate(-50%,-50%) rotate(-3deg);z-index:1;background:#fff;border-radius:8px;box-shadow:0 6px 14px #0009;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;color:#c0262d;font:800 40px "Marker Felt",system-ui}
+#mat2 small{font:700 14px system-ui;color:#1d4ed8;background:#fde68a;border:2px solid #ca8a04;border-radius:6px;padding:1px 6px}
+#dog2 svg{width:250px;display:block;overflow:visible;filter:drop-shadow(0 8px 8px #0009)}
+#dog2 .leg{transform-box:fill-box;transform-origin:50% 0}
+#dog2.happy .lf,#dog2.happy .rb,#dog2.walking .lf,#dog2.walking .rb{animation:stepA .22s ease-in-out infinite alternate}
+#dog2.happy .lb,#dog2.happy .rf,#dog2.walking .lb,#dog2.walking .rf{animation:stepB .22s ease-in-out infinite alternate}
+@keyframes stepA{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}@keyframes stepB{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
+#dog2.sit .back{transform:translateY(14px) rotate(-18deg);transform-box:fill-box;transform-origin:0 50%}#dog2.sit svg{transform:rotate(-10deg)}
+#dog2.eat .head{animation:nod .2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:20% 80%}@keyframes nod{to{transform:rotate(18deg)}}
+#dog2.hide svg{animation:shiv .1s linear infinite alternate}@keyframes shiv{to{transform:translateX(3px)}}
+#dog2 .face{transition:transform .2s}#dog2.flip svg{transform:scaleX(-1)}
+#bubble{position:absolute;left:50%;top:-78px;transform:translateX(-50%);font:900 30px system-ui;color:#fff;background:#dc2626;border-radius:18px;padding:2px 14px;display:none;white-space:nowrap}
+#bubble.on{display:block;animation:pop .3s ease-out}@keyframes pop{from{transform:translateX(-50%) scale(.3)}}
 </style></head><body>
 <div class="wrap">
  <div><h1>🐶 CRISPAI Boots — simulation</h1><div class="sub">real camera → fly mushroom-body brain → <b>virtual Boots</b>: 🍕 jumps ahead to eat · 🍊 hides in the basket · 🥤 sits · nothing → happy circles round his kennel · <a href="progress.html" style="color:#7dd3fc">display page</a></div>
@@ -77,16 +94,28 @@ button{font:700 20px system-ui;padding:12px 16px;border-radius:12px;border:0;cur
 const T='http://127.0.0.1:8811',$=id=>document.getElementById(id);
 const st=$('stage');
 const W=()=>st.clientWidth-120, Hh=()=>st.clientHeight;      // play area left of the suitcase
-st.insertAdjacentHTML('beforeend',`<div id="bigpz">🍕</div><div id="kennel"><div class="sign">BOOTS</div><div class="roof"></div><div class="body"><div class="door"></div></div></div>
-<div id="basket"><span>hiding basket</span></div><div id="dog2" class="happy"><div class="tag" id="tag2">Boots</div><img src="sim-boots.jpg" alt="Boots"><div class="fx" id="fx"></div></div>`);
+st.insertAdjacentHTML('beforeend',`<div id="bigpz" style="display:none"></div><div id="plate"><div class="pz">🍕</div></div><div id="mat2"><small>CRISPAI</small>BOOTS</div><div id="kennel"><div class="sign">BOOTS</div><div class="roof"></div><div class="body"><div class="door"></div></div></div>
+<div id="basket"><span>hiding basket</span></div><div id="dog2" class="happy"><div class="tag" id="tag2">Boots</div><svg viewBox="0 0 200 130"><g class="legs">
+<g class="leg lb"><rect x="38" y="70" width="14" height="34" rx="6" fill="#facc15"/><rect x="36" y="100" width="18" height="12" rx="5" fill="#111"/></g>
+<g class="leg rb"><rect x="58" y="70" width="14" height="34" rx="6" fill="#eab308"/><rect x="56" y="100" width="18" height="12" rx="5" fill="#111"/></g>
+<g class="leg lf"><rect x="122" y="70" width="14" height="34" rx="6" fill="#facc15"/><rect x="120" y="100" width="18" height="12" rx="5" fill="#111"/></g>
+<g class="leg rf"><rect x="142" y="70" width="14" height="34" rx="6" fill="#eab308"/><rect x="140" y="100" width="18" height="12" rx="5" fill="#111"/></g></g>
+<g class="back"><rect x="26" y="40" width="40" height="36" rx="10" fill="#facc15"/></g>
+<rect x="30" y="34" width="132" height="44" rx="16" fill="#18181b"/><rect x="76" y="40" width="34" height="12" rx="3" fill="#f9a8d4"/>
+<rect x="126" y="40" width="38" height="36" rx="10" fill="#facc15"/><circle cx="96" cy="60" r="5" fill="#3f3f46"/>
+<g class="head"><rect x="150" y="10" width="40" height="34" rx="12" fill="#facc15"/><path d="M156 12 L162 -6 L170 12Z M174 12 L182 -4 L188 14Z" fill="#facc15"/>
+<rect x="158" y="38" width="26" height="12" rx="5" fill="#111"/><circle cx="178" cy="24" r="4" fill="#111"/><rect x="166" y="44" width="12" height="10" rx="4" fill="#27272a"/></g>
+<path d="M30 44 Q8 30 14 12" stroke="#facc15" stroke-width="7" fill="none" stroke-linecap="round" class="tail"/></svg><div id="bubble"></div><div class="fx" id="fx"></div></div>`);
 function place(){const w=W(),h=Hh();
+ Object.assign($('plate').style,{left:w*.62+'px',top:h*.18+'px'});
+ Object.assign($('mat2').style,{left:w*.42+'px',top:h*.66+'px'});
  Object.assign($('bigpz').style,{left:w*.62+'px',top:h*.17+'px'});
  Object.assign($('kennel').style,{left:w*.42+'px',top:h*.50+'px'});
  Object.assign($('basket').style,{left:w*.42+'px',top:h*.86+'px'})}
 place();addEventListener('resize',place);
 const dog={x:0,y:0,a:0,mode:'happy'};let want='none',seen='none',seenT=0;
-const SPOT={eat:()=>[W()*.50,Hh()*.25],hide:()=>[W()*.42,Hh()*.80],sit:()=>[W()*.42,Hh()*.66]};
-const TXT={happy:'happy · circling his kennel 🐾',eat:'yum! eating the pizza 😋',hide:'hiding in the basket 🙈',sit:'sitting on his mat 🥤'};
+const SPOT={eat:()=>[W()*.40,Hh()*.22],hide:()=>[W()*.42,Hh()*.80],sit:()=>[W()*.42,Hh()*.66]};
+const TXT={happy:'happy · running round his kennel 🐾',eat:'yum! eating the pizza 😋',hide:'hiding in the basket 🙈',sit:'sitting on his BOOTS mat 🥤'};
 const FX={happy:'💛',eat:'😋',hide:'🙈',sit:''};
 function frame(){const w=W(),h=Hh();let tx,ty;
  if(dog.mode==='happy'){dog.a+=0.022;const cx=w*.42,cy=h*.50;tx=cx+Math.cos(dog.a)*w*.30;ty=cy+Math.sin(dog.a)*h*.17}
@@ -94,18 +123,29 @@ function frame(){const w=W(),h=Hh();let tx,ty;
  const k=dog.mode==='happy'?0.12:(dog.mode==='eat'?0.10:0.09);           // pizza: jumps ahead fast
  dog.x+= (tx-dog.x)*k; dog.y+=(ty-dog.y)*k;
  const d=$('dog2');d.style.left=dog.x+'px';d.style.top=dog.y+'px';
- const near=Math.hypot(tx-dog.x,ty-dog.y)<25;
- d.className=dog.mode==='happy'?'happy':(near?dog.mode:'happy');
- $('bigpz').className=dog.mode==='eat'&&near?'bite':'';
+ const near=Math.hypot(tx-dog.x,ty-dog.y)<25;const vx=(tx-dog.x);
+ d.className=(dog.mode==='happy'?'happy':(near?dog.mode:'walking'))+(vx<-1?' flip':'');
+ $('plate').className=dog.mode==='eat'&&near?'bite':'';
  $('tag2').textContent='Boots · '+(near||dog.mode==='happy'?TXT[dog.mode]:(dog.mode==='eat'?'jumping ahead to the pizza!':dog.mode==='hide'?'running to hide!':'going to his mat'));
  $('fx').textContent=near||dog.mode==='happy'?FX[dog.mode]:'💨';
  requestAnimationFrame(frame)}
 dog.x=W()*.42+W()*.30;dog.y=Hh()*.50;frame();
+let AC=null;function ac(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)()}if(AC.state==='suspended')AC.resume();return AC}
+addEventListener('click',()=>ac(),{once:true});
+function bark(n=3){const a=ac();for(let i=0;i<n;i++){const t=a.currentTime+i*.32,o=a.createOscillator(),g=a.createGain(),f=a.createBiquadFilter();
+ o.type='sawtooth';o.frequency.setValueAtTime(480,t);o.frequency.exponentialRampToValueAtTime(170,t+.16);f.type='bandpass';f.frequency.value=900;f.Q.value=1.2;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.55,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(f).connect(g).connect(a.destination);o.start(t);o.stop(t+.22)}
+ bubble('WOOF! WOOF!')}
+function whine(){const a=ac(),t=a.currentTime,o=a.createOscillator(),g=a.createGain(),l=a.createOscillator(),lg=a.createGain();
+ o.type='triangle';o.frequency.setValueAtTime(1150,t);o.frequency.linearRampToValueAtTime(720,t+1.4);l.frequency.value=7;lg.gain.value=40;l.connect(lg).connect(o.frequency);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.1);g.gain.linearRampToValueAtTime(.22,t+1.1);g.gain.exponentialRampToValueAtTime(.001,t+1.5);
+ o.connect(g).connect(a.destination);o.start(t);l.start(t);o.stop(t+1.55);l.stop(t+1.55);bubble('whiiine… 😢')}
+function bubble(txt){const b=$('bubble');b.textContent=txt;b.classList.add('on');clearTimeout(bubble.t);bubble.t=setTimeout(()=>b.classList.remove('on'),1600)}
 function setMode(dec){                                                  // brain decision → behaviour (needs ~0.6 s agreement)
  if(dec!==seen){seen=dec;seenT=Date.now();return}
  if(Date.now()-seenT<600)return;
  const m={approach:'eat',avoid:'hide',sit:'sit'}[dec]||'happy';
- if(m!==dog.mode){dog.mode=m;L('Boots → '+TXT[m])}}
+ if(m!==dog.mode){dog.mode=m;L('Boots → '+TXT[m]);if(m==='eat')bark(3);if(m==='hide')whine()}}
 const L=m=>{$('log').innerHTML=new Date().toLocaleTimeString()+' '+m+'<br>'+$('log').innerHTML};
 async function P(path){try{return await (await fetch(T+path,{method:'POST'})).json()}catch(e){L('trainer not reachable');}}
 $('sim').onclick=async()=>{const r=await P('/arm?on=1&sim=1');L('simulation '+(r&&r.armed?'ON — camera drives virtual Boots':'failed'))};
